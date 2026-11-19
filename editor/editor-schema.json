@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "plugin": "4.2.0.0",
+  "plugin": "4.3.0.0",
   "preset": {
     "format": "LovelyDashProPreset",
     "version": 1
@@ -184,6 +184,31 @@
       "Race Flags",
       "Tire Info",
       "Damage"
+    ],
+    "mfmPages": [
+      "Lap Times",
+      "Sectors",
+      "Relative",
+      "Standings",
+      "Tire & Wheel",
+      "Tire & Wheel AVG",
+      "Damage",
+      "Status",
+      "Map",
+      "Track Opponents",
+      "Class Opponents",
+      "Radar",
+      "Tire History",
+      "iRating",
+      "Telemetry",
+      "Lap History",
+      "Pit Loss"
+    ],
+    "mfmPagesEverySim": [
+      "Lap Times",
+      "Map",
+      "Telemetry",
+      "Lap History"
     ],
     "lapReview": [
       "Lap Time",

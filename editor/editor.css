@@ -214,6 +214,14 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 24
 .static.locked { opacity: .35; }
 .dash.preview .static.dimmed { opacity: .2; }
 
+/* An MFM grid: Follow the Modules tab / Pin a page (as in the plugin's editor), anchored to the top, left-aligned */
+.mfm-pin { position: absolute; border-radius: 8px; background: var(--panel); color: var(--text); padding: 18px 16px 10px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; box-sizing: border-box; }
+.mfm-pin .mfm-title { font-size: 15px; margin-bottom: 14px; }
+.mfm-pin .radio { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; margin-bottom: 8px; user-select: none; }
+.mfm-pin .radio input { accent-color: var(--accent); margin: 0; width: 16px; height: 16px; cursor: pointer; }
+.mfm-pin .mfm-page { margin: 2px 0 0 24px; width: calc(100% - 24px); }
+.mfm-pin .mfm-note { color: var(--muted); font-size: 12px; line-height: 1.35; margin: 12px 0 0 24px; }
+
 .panel {
   position: absolute; background: rgba(24, 24, 24, .96); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; z-index: 3;
   display: flex; flex-direction: column; gap: 6px; color: var(--text);

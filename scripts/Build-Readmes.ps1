@@ -34,7 +34,11 @@ function Row([string]$label, $value) { if ($value) { "| **$label** | $value |" }
 # A module block: "3 x 3: Delta / Tire Front Left / Tire Rear Left" (rows split by " / ")
 function Get-Block($block) {
     switch ([int]$block.Size) {
-        2 { return 'Multifunction Modules (the pages set in the plugin)' }
+        2 {
+            # Pinned to one MFM page (plugin 4.3.0.0 / dashboards 5.3.0), else the pages set in the plugin
+            if ($block.MFMPinned -and $block.MFMPage) { return "Multifunction Modules, pinned to $($block.MFMPage)" }
+            return 'Multifunction Modules (the pages set in the plugin)'
+        }
         1 { $rows = 1..2; $counts = $mediumRowCounts; $size = '2 x 2' }
         default { $rows = 1..3; $counts = $rowCounts; $size = '3 x 3' }
     }

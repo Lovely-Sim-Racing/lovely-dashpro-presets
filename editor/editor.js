@@ -185,6 +185,7 @@
       for (const side of ['LeftModules', 'RightModules']) {
         const z = (L.MultifunctionModules || {})[side] || {};
         for (const r of ['Row1Modules', 'Row2Modules', 'Row3Modules']) for (const c of ['Column1', 'Column2', 'Column3']) offer(M.module, (z[r] || {})[c], 'the module rows', n);
+        if (z.MFMPinned && M.mfmPages && !M.mfmPages.includes(z.MFMPage)) warnings.push(`${n}: pinned MFM page "${z.MFMPage}" doesn't exist (the dash follows the Modules tab).`);
         const b = ((L.BottomModules || {})[side] || {}).Row1Modules || {};
         for (const c of ['Column1', 'Column2', 'Column3']) offer(M.module, b[c], 'the bottom rows', n);
       }
@@ -502,7 +503,8 @@
     for (const [zone, side, box, which] of zones) {
       if (side.Size === 2) {
         if (state.preview) addStatic(dash, box, null, { image: IMG.mfm[which], opacity: staticOpacity, radius: 0, background: 'transparent' });
-        else addStatic(dash, box, 'Multi Function Module (MFM)\nConfigure in the Modules Tab', { opacity: staticOpacity, font: 14 }).style.whiteSpace = 'pre-line';
+        else if (slotOpts.inert) addStatic(dash, box, 'Multi Function Module (MFM)\nConfigure in the Modules Tab', { opacity: staticOpacity, font: 14 }).style.whiteSpace = 'pre-line';
+        else mfmPin(dash, side, box, which);
       } else {
         const medium = side.Size === 1;
         const rows = S.geometry.rows[medium ? 'medium' : 'small'];
@@ -592,6 +594,40 @@
       rows.append(pictoRow(opts, side[`Row${r + 1}Layout`], (i) => change(() => { side[`Row${r + 1}Layout`] = i; })));
     }
     addPanel(dash, box, head, rows);
+  }
+
+  // An MFM grid: follow the Modules tab (the game's default MFM page, paged with the MFM buttons), or pin one MFM page
+  // (MFMPinned / MFMPage, as the plugin saves them). The page list only shows when pinned. MFMPinned is left out
+  // while false and MFMPage is kept when going back to Follow, like the plugin, so exports stay byte-identical.
+  function mfmPin(dash, side, box, which) {
+    const pages = S.modules.mfmPages || [];
+    const everySim = S.modules.mfmPagesEverySim || pages;
+    const radio = (label, checked, onPick) => {
+      const input = el('input', { type: 'radio', name: 'mfm-' + which, onchange: onPick });
+      input.checked = checked;
+      return el('label', { class: 'radio' }, input, label);
+    };
+    const kids = [
+      el('div', { class: 'mfm-title' }, 'Multi Function Module (MFM)'),
+      radio('Follow the Modules tab', !side.MFMPinned, () => change(() => { delete side.MFMPinned; })),
+      radio('Pin a page', !!side.MFMPinned, () => change(() => {
+        // In the plugin's key order (MFMPinned, then MFMPage); the first pin starts on the first page
+        const page = pages.includes(side.MFMPage) ? side.MFMPage : pages[0];
+        delete side.MFMPage;
+        side.MFMPinned = true;
+        side.MFMPage = page;
+      })),
+    ];
+    if (side.MFMPinned) {
+      const select = el('select', { class: 'mfm-page', 'aria-label': 'MFM page', onchange: (e) => change(() => { side.MFMPage = e.target.value; }) },
+        pages.map((p) => el('option', { value: p }, p)));
+      select.value = side.MFMPage;
+      kids.push(select);
+      if (!everySim.includes(side.MFMPage)) kids.push(el('div', { class: 'mfm-note' }, "When the page isn't available in the sim, it follows the Modules tab."));
+    } else {
+      kids.push(el('div', { class: 'mfm-note' }, 'Follows the Modules tab settings and controls.'));
+    }
+    dash.append(place(el('div', { class: 'mfm-pin' }, kids), box));
   }
 
   // ---------------------------------------------------------------- Pages Layout tab
