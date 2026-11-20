@@ -17,7 +17,7 @@
   let S = null;   // editor-schema.json
   let IMG = null; // images/index.json
   // screen: the screen size the preset is shown on (a view choice, like preview: never saved in the preset)
-  const state = { preset: null, name: '', page: 0, tab: 'pages', layoutMode: false, preview: true, screen: 'Standard', lrSession: 'Practice', undo: [], redo: [] };
+  const state = { preset: null, name: '', page: 0, tab: 'pages', layoutMode: false, preview: true, screen: 'Standard', trayOpen: false, lrSession: 'Practice', undo: [], redo: [] };
 
   // ---------------------------------------------------------------- small helpers
   const $ = (s, r = document) => r.querySelector(s);
@@ -60,7 +60,7 @@
 
   // ---------------------------------------------------------------- storage, undo
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ preset: state.preset, name: state.name, page: state.page, tab: state.tab, preview: state.preview, screen: state.screen })); } catch (e) { /* private mode: no autosave */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ preset: state.preset, name: state.name, page: state.page, tab: state.tab, preview: state.preview, screen: state.screen, trayOpen: state.trayOpen })); } catch (e) { /* private mode: no autosave */ }
   }
 
   function restore() {
@@ -76,6 +76,7 @@
       state.tab = ['pages', 'alerts', 'lapReview'].includes(saved.tab) ? saved.tab : 'pages';
       state.preview = saved.preview !== false;
       if (screenAvailable(saved.screen)) state.screen = saved.screen;
+      state.trayOpen = saved.trayOpen === true;
       return true;
     } catch (e) { return false; }
   }
@@ -268,7 +269,7 @@
 
   // Under a dash that doesn't show some slots (the MXL: wing rows 8-9, the bottom modules): a tray with them, so they
   // stay editable for the other sizes
-  const TRAY_GAP = 16, TRAY_HEIGHT = 130;
+  const TRAY_HEIGHT = 140;
   const hasTray = (L) => frameFor(L.SidebarTopbar.BarMode).showsBottom === false;
 
   function renderScreenSwitch() {
@@ -324,19 +325,28 @@
     return el('div', { class: 'section-title' }, text, right ? el('div', { class: 'right' }, right) : null);
   }
 
-  // The dash: the screen size's canvas (854x480 Standard, 1280x400 MXL; tray: with the tray under it) scaled to the
-  // width available
+  // The dash: the screen size's canvas (854x480 Standard, 1280x400 MXL) scaled to the width available. tray: the
+  // slots this size doesn't show get their own box under it, at the same scale (dash.tray)
   function dashCanvas(parent, extraClass, tray) {
     const g = screenGeo();
-    const w = g.width, h = g.height + (tray ? TRAY_GAP + TRAY_HEIGHT : 0);
-    const fit = el('div', { class: 'dash-fit', style: { aspectRatio: `${w} / ${h}` } });
-    const dash = el('div', { class: 'dash ' + (state.preview ? 'preview' : 'boxes') + (extraClass ? ' ' + extraClass : ''), style: { width: w + 'px', height: h + 'px' } });
-    if (tray) dash.style.overflow = 'visible';
-    fit.append(dash);
-    parent.append(el('div', { class: 'dash-frame' }, fit));
-    const resize = () => { dash.style.transform = `scale(${fit.clientWidth / w})`; };
-    new ResizeObserver(resize).observe(fit);
-    requestAnimationFrame(resize);
+    const canvas = (h, cls) => {
+      const fit = el('div', { class: 'dash-fit', style: { aspectRatio: `${g.width} / ${h}` } });
+      const c = el('div', { class: 'dash ' + (state.preview ? 'preview' : 'boxes') + (extraClass ? ' ' + extraClass : ''), style: { width: g.width + 'px', height: h + 'px' } });
+      fit.append(c);
+      parent.append(el('div', { class: 'dash-frame' + (cls ? ' ' + cls : '') }, fit));
+      const resize = () => { c.style.transform = `scale(${fit.clientWidth / g.width})`; };
+      new ResizeObserver(resize).observe(fit);
+      requestAnimationFrame(resize);
+      return c;
+    };
+    const dash = canvas(g.height);
+    if (tray) {
+      // Closed by default: a handle (drawTray sets its text) opens it; remembered in the browser
+      dash.trayHandle = el('button', { type: 'button', class: 'tray-handle' + (state.trayOpen ? ' open' : ''), 'aria-expanded': String(state.trayOpen), onclick: () => { state.trayOpen = !state.trayOpen; save(); render(); } });
+      parent.append(dash.trayHandle);
+      dash.tray = canvas(TRAY_HEIGHT, 'tray-frame');
+      if (!state.trayOpen) dash.tray.closest('.dash-frame').hidden = true;
+    }
     return dash;
   }
 
@@ -647,39 +657,45 @@
     return hidden;
   }
 
-  // Under the dash: the slots this size doesn't show, still editable for the other sizes. Left wing rows, the bottom
-  // modules (modular pages only), right wing rows.
-  function drawTray(dash, L, f, hidden, slotOpts, panels, bottom) {
-    const top = screenGeo().height + TRAY_GAP;
-    addStatic(dash, { x: 0, y: top, w: screenGeo().width, h: TRAY_HEIGHT }, null, { background: 'var(--line-faint)', radius: 8 });
-    dash.append(place(el('div', { class: 'tray-title' }, `NOT SHOWN ON THE ${state.screen.toUpperCase()}  ·  kept for the other screen sizes`), { x: 14, y: top + 8, w: 800, h: 18 }));
-    const y = top + 34;
-    let x = 14;
-    const wingRow = (h) => {
-      const label = `${h.zone} ${h.span === 2 ? `${h.row}-${h.row + 1}` : h.row}`;
-      dash.append(place(el('div', { class: 'tray-label' }, label), { x, y, w: 140, h: 16 }));
-      addSlot(dash, { zone: `${h.zone} (row ${h.row})`, kind: 'data', box: { x, y: y + 20, w: 140, h: 38 }, get: () => h.side[`Row${h.row}`], set: (v) => editWing(h.side, (s) => { s[`Row${h.row}`] = v; }), image: dataImage(38) }, slotOpts);
-      if (panels && state.layoutMode && h.span === 2) {
-        dash.append(place(el('button', { type: 'button', class: 'wing-split', onclick: () => change(() => editWing(h.side, (s) => { delete s[`Row${h.row}Double`]; })) }, 'Split'), { x, y: y + 64, w: 40, h: 16 }));
-      }
-      x += 150;
-    };
-    hidden.filter((h) => h.zone === 'Left wing').forEach(wingRow);
-    if (bottom) {
-      const W = S.geometry.rows.small.layouts[0].reduce((m, c) => Math.max(m, c.x + c.w), 0) || 290;
-      const left = { x, y, w: W, h: S.geometry.rows.small.rowHeight };
-      const right = { x: x + W + 10, y, w: W, h: S.geometry.rows.small.rowHeight };
-      drawBottom(dash, L, left, right, slotOpts, panels);
-      x = right.x + W + 10;
+  // Under the dash: the slots this size doesn't show, still editable for the other sizes, each under the column it
+  // belongs to: wing rows under their wing, the bottom modules under their Module Pro grid (modular pages only)
+  function drawTray(main, L, f, hidden, slotOpts, panels, bottom) {
+    const dash = main.tray;   // its own box under the dash (dashCanvas)
+    if (!dash) return;
+    const k = f.modulesScale || 1;
+    const y = 30;   // under the labels
+    const label = (text, x, w) => dash.append(place(el('div', { class: 'tray-label' }, text), { x, y: 8, w, h: 16 }));
+    let count = 0;
+    for (const [zone, wing] of [['Left wing', f.leftWing], ['Right wing', f.rightWing]]) {
+      const rows = hidden.filter((h) => h.zone === zone);
+      if (!rows.length || !wing) continue;
+      label(`${zone} · row ${rows.map((h) => h.span === 2 ? `${h.row}-${h.row + 1}` : h.row).join(', ')}`, wing.x, wing.w + 40);
+      rows.forEach((h, i) => {
+        const box = { x: wing.x, y: y + i * f.wingRowStep, w: wing.w, h: f.wingRowHeight };
+        addSlot(dash, { zone: `${zone} (row ${h.row})`, kind: 'data', box, get: () => h.side[`Row${h.row}`], set: (v) => editWing(h.side, (s) => { s[`Row${h.row}`] = v; }), image: dataImage(38) }, slotOpts);
+        if (panels && state.layoutMode && h.span === 2) {
+          dash.append(place(el('button', { type: 'button', class: 'wing-split', onclick: () => change(() => editWing(h.side, (s) => { delete s[`Row${h.row}Double`]; })) }, 'Split'), { x: box.x, y: box.y + box.h + 4, w: 40, h: 16 }));
+        }
+        count++;
+      });
     }
-    hidden.filter((h) => h.zone === 'Right wing').forEach(wingRow);
+    if (bottom) {
+      const W = 290 * k, H = S.geometry.rows.small.rowHeight * k;
+      label('Bottom left', f.leftModules.x, W);
+      label('Bottom right', f.rightModules.x, W);
+      count += drawBottom(dash, L, { x: f.leftModules.x, y, w: W, h: H }, { x: f.rightModules.x, y, w: W, h: H }, slotOpts, panels, k);
+    }
+    if (main.trayHandle) main.trayHandle.textContent = `Not shown on the ${state.screen} · ${count} slot${count === 1 ? '' : 's'} kept for the other screen sizes`;
   }
 
-  function drawBottom(dash, L, leftBox, rightBox, slotOpts, panels) {
+  // The bottom rows (scale: the MXL's tray draws them at its modules' size); returns the number of slots
+  function drawBottom(dash, L, leftBox, rightBox, slotOpts, panels, scale = 1) {
+    let count = 0;
     for (const [zone, side, box] of [['Bottom left', L.BottomModules.LeftModules, leftBox], ['Bottom right', L.BottomModules.RightModules, rightBox]]) {
       const row = side.Row1Modules;
       if (row) {
-        for (const c of rowCells(false, side.Layout, box.x, box.y, 1)) {
+        for (const c of rowCells(false, side.Layout, box.x, box.y, scale)) {
+          count++;
           addSlot(dash, { zone, kind: 'module', box: c.box, get: () => row[`Column${c.column}`], set: (v) => { row[`Column${c.column}`] = v; }, image: moduleImage(c.size) }, slotOpts);
         }
       }
@@ -687,6 +703,7 @@
         addPanel(dash, box, el('div', { class: 'head' }, zone), pictoRow(S.options.rowLayouts.map((o) => o.spans), side.Layout, (i) => change(() => { side.Layout = i; })));
       }
     }
+    return count;
   }
 
   // The Central column at the frame's x and scale (the MXL draws it 342/326 bigger and shows only the rows that fit:

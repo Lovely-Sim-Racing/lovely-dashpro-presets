@@ -167,6 +167,15 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 24
 .screen-switch .btn:disabled { opacity: .35; cursor: default; }
 
 .dash-frame { background: #111; border-radius: var(--radius); padding: 10px; }
+/* The slots a screen size doesn't show (MXL): their own box under the dash */
+.dash-frame.tray-frame { margin-top: 6px; background: #181818; }
+.tray-handle {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; padding: 8px 12px; border: 0;
+  border-radius: var(--radius); background: #181818; color: var(--muted); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+}
+.tray-handle::before { content: "▸"; color: var(--accent); transition: transform .15s; }
+.tray-handle.open::before { transform: rotate(90deg); }
+.tray-handle:hover { color: var(--text); }
 /* The aspect ratio follows the screen size (and the MXL's tray of slots it doesn't show): set by editor.js */
 .dash-fit { position: relative; width: 100%; aspect-ratio: 854 / 480; }
 .dash .tray-title { position: absolute; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
