@@ -618,6 +618,28 @@
       "Practice",
       "Qualifying",
       "Race"
+    ],
+    "screens": [
+      {
+        "name": "Standard",
+        "description": "854 x 480 - Lovely Dash Pro",
+        "available": true
+      },
+      {
+        "name": "XL",
+        "description": "1280 x 480 - Lovely Dash Pro XL",
+        "available": false
+      },
+      {
+        "name": "MXL",
+        "description": "1280 x 400 - Lovely Dash Pro MXL",
+        "available": true
+      },
+      {
+        "name": "UXL",
+        "description": "1920 x 480 - Lovely Dash Pro UXL",
+        "available": false
+      }
     ]
   },
   "geometry": {
@@ -1140,6 +1162,924 @@
             "h": 83.769
           }
         ]
+      }
+    },
+    "screens": {
+      "Standard": {
+        "width": 854.0,
+        "height": 480.0,
+        "frames": [
+          {
+            "barMode": 0,
+            "name": "Sidebar & Topbar",
+            "topbar": {
+              "x": 48.0,
+              "y": 10.0,
+              "w": 758.0,
+              "h": 28.0
+            },
+            "leftSidebar": {
+              "x": 10.0,
+              "y": 10.0,
+              "w": 28.0,
+              "h": 460.0
+            },
+            "rightSidebar": {
+              "x": 816.0,
+              "y": 10.0,
+              "w": 28.0,
+              "h": 460.0
+            },
+            "leftModules": {
+              "x": 48.0,
+              "y": 48.0,
+              "w": 290.0,
+              "h": 278.0
+            },
+            "rightModules": {
+              "x": 516.0,
+              "y": 48.0,
+              "w": 290.0,
+              "h": 278.0
+            },
+            "modulesScale": 1.0,
+            "centralTop": 48.0,
+            "dataRow": [
+              {
+                "x": 48.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 198.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 516.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 666.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              }
+            ],
+            "bottomLeft": {
+              "x": 48.0,
+              "y": 384.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 516.0,
+              "y": 384.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 48.0,
+              "y": 48.0,
+              "w": 758.0,
+              "h": 422.0
+            },
+            "fullScreenScale": 1.0,
+            "alertBand": {
+              "x": 46.0,
+              "y": 46.0,
+              "w": 762.0,
+              "h": 94.0
+            }
+          },
+          {
+            "barMode": 1,
+            "name": "Sidebar Only",
+            "topbar": null,
+            "leftSidebar": {
+              "x": 10.0,
+              "y": 10.0,
+              "w": 28.0,
+              "h": 460.0
+            },
+            "rightSidebar": {
+              "x": 816.0,
+              "y": 10.0,
+              "w": 28.0,
+              "h": 460.0
+            },
+            "leftModules": {
+              "x": 48.0,
+              "y": 10.0,
+              "w": 290.0,
+              "h": 278.0
+            },
+            "rightModules": {
+              "x": 516.0,
+              "y": 10.0,
+              "w": 290.0,
+              "h": 278.0
+            },
+            "modulesScale": 1.0,
+            "centralTop": 29.0,
+            "dataRow": [
+              {
+                "x": 48.0,
+                "y": 316.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 198.0,
+                "y": 316.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 516.0,
+                "y": 316.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 666.0,
+                "y": 316.0,
+                "w": 140.0,
+                "h": 38.0
+              }
+            ],
+            "bottomLeft": {
+              "x": 48.0,
+              "y": 384.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 516.0,
+              "y": 384.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 48.0,
+              "y": 29.0,
+              "w": 758.0,
+              "h": 422.0
+            },
+            "fullScreenScale": 1.0,
+            "alertBand": {
+              "x": 46.0,
+              "y": 8.0,
+              "w": 762.0,
+              "h": 94.0
+            }
+          },
+          {
+            "barMode": 2,
+            "name": "Topbar Only",
+            "topbar": {
+              "x": 48.0,
+              "y": 10.0,
+              "w": 758.0,
+              "h": 28.0
+            },
+            "leftSidebar": null,
+            "rightSidebar": null,
+            "leftModules": {
+              "x": 10.0,
+              "y": 48.0,
+              "w": 290.0,
+              "h": 278.0
+            },
+            "rightModules": {
+              "x": 554.0,
+              "y": 48.0,
+              "w": 290.0,
+              "h": 278.0
+            },
+            "modulesScale": 1.0,
+            "centralTop": 48.0,
+            "dataRow": [
+              {
+                "x": 10.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 160.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 554.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 704.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              }
+            ],
+            "bottomLeft": {
+              "x": 10.0,
+              "y": 384.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 554.0,
+              "y": 384.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 48.0,
+              "y": 48.0,
+              "w": 758.0,
+              "h": 422.0
+            },
+            "fullScreenScale": 1.0,
+            "alertBand": {
+              "x": 8.0,
+              "y": 46.0,
+              "w": 838.0,
+              "h": 94.0
+            }
+          },
+          {
+            "barMode": 3,
+            "name": "No Bars",
+            "topbar": null,
+            "leftSidebar": null,
+            "rightSidebar": null,
+            "leftModules": {
+              "x": 10.0,
+              "y": 10.0,
+              "w": 327.99,
+              "h": 314.418
+            },
+            "rightModules": {
+              "x": 516.0,
+              "y": 10.0,
+              "w": 327.99,
+              "h": 314.418
+            },
+            "modulesScale": 1.131,
+            "centralTop": 29.0,
+            "dataRow": [
+              {
+                "x": 10.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 160.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 554.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 704.0,
+                "y": 336.0,
+                "w": 140.0,
+                "h": 38.0
+              }
+            ],
+            "bottomLeft": {
+              "x": 10.0,
+              "y": 384.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 554.0,
+              "y": 384.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 10.0,
+              "y": 10.0,
+              "w": 833.8,
+              "h": 464.2
+            },
+            "fullScreenScale": 1.1,
+            "alertBand": {
+              "x": 8.0,
+              "y": 8.0,
+              "w": 838.0,
+              "h": 104.0
+            }
+          }
+        ],
+        "lapReviewFullScreen": {
+          "sectors": {
+            "panel": {
+              "x": 5.0,
+              "y": 5.0,
+              "w": 844.0,
+              "h": 470.0
+            },
+            "headline": {
+              "x": 24.0,
+              "y": 24.0,
+              "w": 806.0,
+              "h": 224.014
+            },
+            "sectors": {
+              "x": 24.0,
+              "y": 260.014,
+              "w": 806.0,
+              "h": 100.217
+            },
+            "middle": [],
+            "bottom": [
+              {
+                "x": 24.0,
+                "y": 372.231,
+                "w": 262.0,
+                "h": 83.769
+              },
+              {
+                "x": 296.0,
+                "y": 372.231,
+                "w": 262.0,
+                "h": 83.769
+              },
+              {
+                "x": 568.0,
+                "y": 372.231,
+                "w": 262.0,
+                "h": 83.769
+              }
+            ]
+          },
+          "modules": {
+            "panel": {
+              "x": 5.0,
+              "y": 5.0,
+              "w": 844.0,
+              "h": 470.0
+            },
+            "headline": {
+              "x": 24.0,
+              "y": 24.0,
+              "w": 806.0,
+              "h": 240.463
+            },
+            "sectors": null,
+            "middle": [
+              {
+                "x": 24.0,
+                "y": 276.463,
+                "w": 262.0,
+                "h": 83.769
+              },
+              {
+                "x": 296.0,
+                "y": 276.463,
+                "w": 262.0,
+                "h": 83.769
+              },
+              {
+                "x": 568.0,
+                "y": 276.463,
+                "w": 262.0,
+                "h": 83.769
+              }
+            ],
+            "bottom": [
+              {
+                "x": 24.0,
+                "y": 372.231,
+                "w": 262.0,
+                "h": 83.769
+              },
+              {
+                "x": 296.0,
+                "y": 372.231,
+                "w": 262.0,
+                "h": 83.769
+              },
+              {
+                "x": 568.0,
+                "y": 372.231,
+                "w": 262.0,
+                "h": 83.769
+              }
+            ]
+          }
+        }
+      },
+      "MXL": {
+        "width": 1280.0,
+        "height": 400.0,
+        "frames": [
+          {
+            "barMode": 0,
+            "name": "Sidebar & Topbar",
+            "topbar": {
+              "x": 48.0,
+              "y": 10.0,
+              "w": 1184.0,
+              "h": 28.0
+            },
+            "leftSidebar": {
+              "x": 10.0,
+              "y": 10.0,
+              "w": 28.0,
+              "h": 380.0
+            },
+            "rightSidebar": {
+              "x": 1242.0,
+              "y": 10.0,
+              "w": 28.0,
+              "h": 380.0
+            },
+            "leftModules": {
+              "x": 230.217,
+              "y": 48.0,
+              "w": 304.233,
+              "h": 291.644
+            },
+            "rightModules": {
+              "x": 745.55,
+              "y": 48.0,
+              "w": 304.233,
+              "h": 291.644
+            },
+            "modulesScale": 1.0490797546012269,
+            "centralTop": 48.0,
+            "dataRow": [
+              {
+                "x": 230.217,
+                "y": 350.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 387.579,
+                "y": 350.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 745.55,
+                "y": 350.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 902.912,
+                "y": 350.135,
+                "w": 146.871,
+                "h": 39.865
+              }
+            ],
+            "bottomLeft": {
+              "x": 230.217,
+              "y": 400.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 745.55,
+              "y": 400.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 230.22,
+              "y": 48.0,
+              "w": 819.56,
+              "h": 342.0
+            },
+            "fullScreenScale": 1.0,
+            "alertBand": {
+              "x": 230.22,
+              "y": 48.0,
+              "w": 819.56,
+              "h": 94.0
+            },
+            "centralX": 557.123,
+            "centralScale": 1.04908,
+            "showsBottom": false,
+            "leftWing": {
+              "x": 60.673,
+              "y": 48.0,
+              "w": 146.871,
+              "h": 342.0
+            },
+            "rightWing": {
+              "x": 1072.456,
+              "y": 48.0,
+              "w": 146.871,
+              "h": 342.0
+            },
+            "wingRows": 7,
+            "wingRowStep": 50.356,
+            "wingRowHeight": 39.865
+          },
+          {
+            "barMode": 1,
+            "name": "Sidebar Only",
+            "topbar": null,
+            "leftSidebar": {
+              "x": 10.0,
+              "y": 10.0,
+              "w": 28.0,
+              "h": 380.0
+            },
+            "rightSidebar": {
+              "x": 1242.0,
+              "y": 10.0,
+              "w": 28.0,
+              "h": 380.0
+            },
+            "leftModules": {
+              "x": 230.217,
+              "y": 29.0,
+              "w": 304.233,
+              "h": 291.644
+            },
+            "rightModules": {
+              "x": 745.55,
+              "y": 29.0,
+              "w": 304.233,
+              "h": 291.644
+            },
+            "modulesScale": 1.0490797546012269,
+            "centralTop": 29.0,
+            "dataRow": [
+              {
+                "x": 230.217,
+                "y": 331.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 387.579,
+                "y": 331.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 745.55,
+                "y": 331.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 902.912,
+                "y": 331.135,
+                "w": 146.871,
+                "h": 39.865
+              }
+            ],
+            "bottomLeft": {
+              "x": 230.217,
+              "y": 400.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 745.55,
+              "y": 400.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 230.22,
+              "y": 29.0,
+              "w": 819.56,
+              "h": 342.0
+            },
+            "fullScreenScale": 1.0,
+            "alertBand": {
+              "x": 230.22,
+              "y": 29.0,
+              "w": 819.56,
+              "h": 94.0
+            },
+            "centralX": 557.123,
+            "centralScale": 1.04908,
+            "showsBottom": false,
+            "leftWing": {
+              "x": 60.673,
+              "y": 29.0,
+              "w": 146.871,
+              "h": 342.0
+            },
+            "rightWing": {
+              "x": 1072.456,
+              "y": 29.0,
+              "w": 146.871,
+              "h": 342.0
+            },
+            "wingRows": 7,
+            "wingRowStep": 50.356,
+            "wingRowHeight": 39.865
+          },
+          {
+            "barMode": 2,
+            "name": "Topbar Only",
+            "topbar": {
+              "x": 48.0,
+              "y": 10.0,
+              "w": 1184.0,
+              "h": 28.0
+            },
+            "leftSidebar": null,
+            "rightSidebar": null,
+            "leftModules": {
+              "x": 220.883,
+              "y": 48.0,
+              "w": 304.233,
+              "h": 291.644
+            },
+            "rightModules": {
+              "x": 754.883,
+              "y": 48.0,
+              "w": 304.233,
+              "h": 291.644
+            },
+            "modulesScale": 1.0490797546012269,
+            "centralTop": 48.0,
+            "dataRow": [
+              {
+                "x": 220.883,
+                "y": 350.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 378.245,
+                "y": 350.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 754.883,
+                "y": 350.135,
+                "w": 146.871,
+                "h": 39.865
+              },
+              {
+                "x": 912.245,
+                "y": 350.135,
+                "w": 146.871,
+                "h": 39.865
+              }
+            ],
+            "bottomLeft": {
+              "x": 220.883,
+              "y": 400.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 754.883,
+              "y": 400.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 230.22,
+              "y": 48.0,
+              "w": 819.56,
+              "h": 342.0
+            },
+            "fullScreenScale": 1.0,
+            "alertBand": {
+              "x": 230.22,
+              "y": 48.0,
+              "w": 819.56,
+              "h": 94.0
+            },
+            "centralX": 557.123,
+            "centralScale": 1.04908,
+            "showsBottom": false,
+            "leftWing": {
+              "x": 42.006,
+              "y": 48.0,
+              "w": 146.871,
+              "h": 342.0
+            },
+            "rightWing": {
+              "x": 1091.123,
+              "y": 48.0,
+              "w": 146.871,
+              "h": 342.0
+            },
+            "wingRows": 7,
+            "wingRowStep": 50.356,
+            "wingRowHeight": 39.865
+          },
+          {
+            "barMode": 3,
+            "name": "No Bars",
+            "topbar": null,
+            "leftSidebar": null,
+            "rightSidebar": null,
+            "leftModules": {
+              "x": 197.648,
+              "y": 10.0,
+              "w": 338.037,
+              "h": 324.049
+            },
+            "rightModules": {
+              "x": 744.315,
+              "y": 10.0,
+              "w": 338.037,
+              "h": 324.049
+            },
+            "modulesScale": 1.165644171779141,
+            "centralTop": 10.0,
+            "dataRow": [
+              {
+                "x": 197.648,
+                "y": 345.706,
+                "w": 163.19,
+                "h": 44.294
+              },
+              {
+                "x": 372.495,
+                "y": 345.706,
+                "w": 163.19,
+                "h": 44.294
+              },
+              {
+                "x": 744.315,
+                "y": 345.706,
+                "w": 163.19,
+                "h": 44.294
+              },
+              {
+                "x": 919.162,
+                "y": 345.706,
+                "w": 163.19,
+                "h": 44.294
+              }
+            ],
+            "bottomLeft": {
+              "x": 197.648,
+              "y": 400.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 744.315,
+              "y": 400.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 197.65,
+              "y": 10.0,
+              "w": 884.7,
+              "h": 380.0
+            },
+            "fullScreenScale": 1.0,
+            "alertBand": {
+              "x": 197.65,
+              "y": 10.0,
+              "w": 884.7,
+              "h": 104.0
+            },
+            "centralX": 547.914,
+            "centralScale": 1.165644,
+            "showsBottom": false,
+            "leftWing": {
+              "x": 22.229,
+              "y": 10.0,
+              "w": 163.19,
+              "h": 380.0
+            },
+            "rightWing": {
+              "x": 1094.581,
+              "y": 10.0,
+              "w": 163.19,
+              "h": 380.0
+            },
+            "wingRows": 7,
+            "wingRowStep": 55.951,
+            "wingRowHeight": 44.294
+          }
+        ],
+        "lapReviewFullScreen": {
+          "sectors": {
+            "panel": {
+              "x": 5.0,
+              "y": 5.0,
+              "w": 1270.0,
+              "h": 390.0
+            },
+            "headline": {
+              "x": 24.0,
+              "y": 24.0,
+              "w": 1232.0,
+              "h": 136.0
+            },
+            "sectors": {
+              "x": 237.015,
+              "y": 172.0,
+              "w": 805.97,
+              "h": 100.21
+            },
+            "middle": [],
+            "bottom": [
+              {
+                "x": 24.371,
+                "y": 288.0,
+                "w": 399.258,
+                "h": 83.773
+              },
+              {
+                "x": 440.371,
+                "y": 288.0,
+                "w": 399.258,
+                "h": 83.773
+              },
+              {
+                "x": 856.371,
+                "y": 288.0,
+                "w": 399.258,
+                "h": 83.773
+              }
+            ]
+          },
+          "modules": {
+            "panel": {
+              "x": 5.0,
+              "y": 5.0,
+              "w": 1270.0,
+              "h": 390.0
+            },
+            "headline": {
+              "x": 24.0,
+              "y": 24.0,
+              "w": 1232.0,
+              "h": 147.0
+            },
+            "sectors": null,
+            "middle": [
+              {
+                "x": 24.371,
+                "y": 183.0,
+                "w": 399.258,
+                "h": 83.773
+              },
+              {
+                "x": 440.371,
+                "y": 183.0,
+                "w": 399.258,
+                "h": 83.773
+              },
+              {
+                "x": 856.371,
+                "y": 183.0,
+                "w": 399.258,
+                "h": 83.773
+              }
+            ],
+            "bottom": [
+              {
+                "x": 24.371,
+                "y": 285.0,
+                "w": 399.258,
+                "h": 83.773
+              },
+              {
+                "x": 440.371,
+                "y": 285.0,
+                "w": 399.258,
+                "h": 83.773
+              },
+              {
+                "x": 856.371,
+                "y": 285.0,
+                "w": 399.258,
+                "h": 83.773
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -1876,7 +2816,99 @@
                 "Column3": "Estimated Lap",
                 "Column4": "Class Session Best"
               },
-              "FullScreenPage": 0
+              "FullScreenPage": 0,
+              "Wings": {
+                "LeftModules": {
+                  "Row1": "Lap",
+                  "Row2": "Last Lap",
+                  "Row3": "Session Best",
+                  "Row4": "Track Ahead",
+                  "Row5": "Track Behind",
+                  "Row6": "Delta",
+                  "Row6Double": true,
+                  "Row8": "Weather",
+                  "Row8Double": true
+                },
+                "RightModules": {
+                  "Row1": "Pit Loss",
+                  "Row2": "Fuel",
+                  "Row3": "Fuel Laps Left",
+                  "Row4": "Fuel Average",
+                  "Row5": "Fuel Time Left",
+                  "Row6": "Refuel",
+                  "Row7": "Time Remaining",
+                  "Row8": "PC Time",
+                  "Row9": "Pit Window"
+                }
+              },
+              "OuterMultifunctionModules": {
+                "LeftModules": {
+                  "Size": 1,
+                  "Row1Layout": 0,
+                  "Row2Layout": 1,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Current Lap",
+                    "Column2": "All-Time Best",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Estimated Lap",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Size": 1,
+                  "Row1Layout": 1,
+                  "Row2Layout": 0,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Class Session Best",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Fuel Last Lap",
+                    "Column2": "Fuel This Lap",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              },
+              "OuterModuleData": {
+                "Column1": "Session Name",
+                "Column2": "RPM",
+                "Column3": "Class Ahead",
+                "Column4": "Class Behind"
+              },
+              "OuterBottomModules": {
+                "LeftModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "5 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "10 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              }
             }
           },
           {
@@ -1972,7 +3004,99 @@
                 "Column3": "Last Lap",
                 "Column4": "Session Best"
               },
-              "FullScreenPage": 1
+              "FullScreenPage": 1,
+              "Wings": {
+                "LeftModules": {
+                  "Row1": "Lap",
+                  "Row2": "Last Lap",
+                  "Row3": "Session Best",
+                  "Row4": "Track Ahead",
+                  "Row5": "Track Behind",
+                  "Row6": "Delta",
+                  "Row6Double": true,
+                  "Row8": "Weather",
+                  "Row8Double": true
+                },
+                "RightModules": {
+                  "Row1": "Pit Loss",
+                  "Row2": "Fuel",
+                  "Row3": "Fuel Laps Left",
+                  "Row4": "Fuel Average",
+                  "Row5": "Fuel Time Left",
+                  "Row6": "Refuel",
+                  "Row7": "Time Remaining",
+                  "Row8": "PC Time",
+                  "Row9": "Pit Window"
+                }
+              },
+              "OuterMultifunctionModules": {
+                "LeftModules": {
+                  "Size": 1,
+                  "Row1Layout": 0,
+                  "Row2Layout": 1,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Current Lap",
+                    "Column2": "All-Time Best",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Estimated Lap",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Size": 1,
+                  "Row1Layout": 1,
+                  "Row2Layout": 0,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Class Session Best",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Fuel Last Lap",
+                    "Column2": "Fuel This Lap",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              },
+              "OuterModuleData": {
+                "Column1": "Session Name",
+                "Column2": "RPM",
+                "Column3": "Class Ahead",
+                "Column4": "Class Behind"
+              },
+              "OuterBottomModules": {
+                "LeftModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "5 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "10 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              }
             }
           },
           {
@@ -2068,7 +3192,99 @@
                 "Column3": "Last Lap",
                 "Column4": "Session Best"
               },
-              "FullScreenPage": 11
+              "FullScreenPage": 11,
+              "Wings": {
+                "LeftModules": {
+                  "Row1": "Lap",
+                  "Row2": "Last Lap",
+                  "Row3": "Session Best",
+                  "Row4": "Track Ahead",
+                  "Row5": "Track Behind",
+                  "Row6": "Delta",
+                  "Row6Double": true,
+                  "Row8": "Weather",
+                  "Row8Double": true
+                },
+                "RightModules": {
+                  "Row1": "Pit Loss",
+                  "Row2": "Fuel",
+                  "Row3": "Fuel Laps Left",
+                  "Row4": "Fuel Average",
+                  "Row5": "Fuel Time Left",
+                  "Row6": "Refuel",
+                  "Row7": "Time Remaining",
+                  "Row8": "PC Time",
+                  "Row9": "Pit Window"
+                }
+              },
+              "OuterMultifunctionModules": {
+                "LeftModules": {
+                  "Size": 1,
+                  "Row1Layout": 0,
+                  "Row2Layout": 1,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Current Lap",
+                    "Column2": "All-Time Best",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Estimated Lap",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Size": 1,
+                  "Row1Layout": 1,
+                  "Row2Layout": 0,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Class Session Best",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Fuel Last Lap",
+                    "Column2": "Fuel This Lap",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              },
+              "OuterModuleData": {
+                "Column1": "Session Name",
+                "Column2": "RPM",
+                "Column3": "Class Ahead",
+                "Column4": "Class Behind"
+              },
+              "OuterBottomModules": {
+                "LeftModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "5 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "10 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              }
             }
           },
           {
@@ -2164,7 +3380,99 @@
                 "Column3": "Last Lap",
                 "Column4": "Session Best"
               },
-              "FullScreenPage": 5
+              "FullScreenPage": 5,
+              "Wings": {
+                "LeftModules": {
+                  "Row1": "Lap",
+                  "Row2": "Last Lap",
+                  "Row3": "Session Best",
+                  "Row4": "Track Ahead",
+                  "Row5": "Track Behind",
+                  "Row6": "Delta",
+                  "Row6Double": true,
+                  "Row8": "Weather",
+                  "Row8Double": true
+                },
+                "RightModules": {
+                  "Row1": "Pit Loss",
+                  "Row2": "Fuel",
+                  "Row3": "Fuel Laps Left",
+                  "Row4": "Fuel Average",
+                  "Row5": "Fuel Time Left",
+                  "Row6": "Refuel",
+                  "Row7": "Time Remaining",
+                  "Row8": "PC Time",
+                  "Row9": "Pit Window"
+                }
+              },
+              "OuterMultifunctionModules": {
+                "LeftModules": {
+                  "Size": 1,
+                  "Row1Layout": 0,
+                  "Row2Layout": 1,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Current Lap",
+                    "Column2": "All-Time Best",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Estimated Lap",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Size": 1,
+                  "Row1Layout": 1,
+                  "Row2Layout": 0,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Class Session Best",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Fuel Last Lap",
+                    "Column2": "Fuel This Lap",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              },
+              "OuterModuleData": {
+                "Column1": "Session Name",
+                "Column2": "RPM",
+                "Column3": "Class Ahead",
+                "Column4": "Class Behind"
+              },
+              "OuterBottomModules": {
+                "LeftModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "5 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "10 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              }
             }
           },
           {
@@ -2260,7 +3568,99 @@
                 "Column3": "Last Lap",
                 "Column4": "Class Session Best"
               },
-              "FullScreenPage": 0
+              "FullScreenPage": 0,
+              "Wings": {
+                "LeftModules": {
+                  "Row1": "Lap",
+                  "Row2": "Last Lap",
+                  "Row3": "Session Best",
+                  "Row4": "Track Ahead",
+                  "Row5": "Track Behind",
+                  "Row6": "Delta",
+                  "Row6Double": true,
+                  "Row8": "Weather",
+                  "Row8Double": true
+                },
+                "RightModules": {
+                  "Row1": "Pit Loss",
+                  "Row2": "Fuel",
+                  "Row3": "Fuel Laps Left",
+                  "Row4": "Fuel Average",
+                  "Row5": "Fuel Time Left",
+                  "Row6": "Refuel",
+                  "Row7": "Time Remaining",
+                  "Row8": "PC Time",
+                  "Row9": "Pit Window"
+                }
+              },
+              "OuterMultifunctionModules": {
+                "LeftModules": {
+                  "Size": 1,
+                  "Row1Layout": 0,
+                  "Row2Layout": 1,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Current Lap",
+                    "Column2": "All-Time Best",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Estimated Lap",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Size": 1,
+                  "Row1Layout": 1,
+                  "Row2Layout": 0,
+                  "Row3Layout": 0,
+                  "Row1Modules": {
+                    "Column1": "Class Session Best",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  },
+                  "Row2Modules": {
+                    "Column1": "Fuel Last Lap",
+                    "Column2": "Fuel This Lap",
+                    "Column3": "Blank"
+                  },
+                  "Row3Modules": {
+                    "Column1": "Blank",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              },
+              "OuterModuleData": {
+                "Column1": "Session Name",
+                "Column2": "RPM",
+                "Column3": "Class Ahead",
+                "Column4": "Class Behind"
+              },
+              "OuterBottomModules": {
+                "LeftModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "5 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                },
+                "RightModules": {
+                  "Layout": 3,
+                  "Row1Modules": {
+                    "Column1": "10 Lap Average",
+                    "Column2": "Blank",
+                    "Column3": "Blank"
+                  }
+                }
+              }
             }
           }
         ]
@@ -2564,7 +3964,99 @@
         "Column4": "Class Session Best"
       },
       "FullScreenPage": 0,
-      "FullScreen": null
+      "FullScreen": null,
+      "Wings": {
+        "LeftModules": {
+          "Row1": "Lap",
+          "Row2": "Last Lap",
+          "Row3": "Session Best",
+          "Row4": "Track Ahead",
+          "Row5": "Track Behind",
+          "Row6": "Delta",
+          "Row8": "Weather",
+          "Row6Double": true,
+          "Row8Double": true
+        },
+        "RightModules": {
+          "Row1": "Pit Loss",
+          "Row2": "Fuel",
+          "Row3": "Fuel Laps Left",
+          "Row4": "Fuel Average",
+          "Row5": "Fuel Time Left",
+          "Row6": "Refuel",
+          "Row7": "Time Remaining",
+          "Row8": "PC Time",
+          "Row9": "Pit Window"
+        }
+      },
+      "OuterMultifunctionModules": {
+        "LeftModules": {
+          "Size": 1,
+          "Row1Layout": 0,
+          "Row2Layout": 1,
+          "Row3Layout": 0,
+          "Row1Modules": {
+            "Column1": "Current Lap",
+            "Column2": "All-Time Best",
+            "Column3": "Blank"
+          },
+          "Row2Modules": {
+            "Column1": "Estimated Lap",
+            "Column2": "Blank",
+            "Column3": "Blank"
+          },
+          "Row3Modules": {
+            "Column1": "Blank",
+            "Column2": "Blank",
+            "Column3": "Blank"
+          }
+        },
+        "RightModules": {
+          "Size": 1,
+          "Row1Layout": 1,
+          "Row2Layout": 0,
+          "Row3Layout": 0,
+          "Row1Modules": {
+            "Column1": "Class Session Best",
+            "Column2": "Blank",
+            "Column3": "Blank"
+          },
+          "Row2Modules": {
+            "Column1": "Fuel Last Lap",
+            "Column2": "Fuel This Lap",
+            "Column3": "Blank"
+          },
+          "Row3Modules": {
+            "Column1": "Blank",
+            "Column2": "Blank",
+            "Column3": "Blank"
+          }
+        }
+      },
+      "OuterModuleData": {
+        "Column1": "Session Name",
+        "Column2": "RPM",
+        "Column3": "Class Ahead",
+        "Column4": "Class Behind"
+      },
+      "OuterBottomModules": {
+        "LeftModules": {
+          "Layout": 3,
+          "Row1Modules": {
+            "Column1": "5 Lap Average",
+            "Column2": "Blank",
+            "Column3": "Blank"
+          }
+        },
+        "RightModules": {
+          "Layout": 3,
+          "Row1Modules": {
+            "Column1": "10 Lap Average",
+            "Column2": "Blank",
+            "Column3": "Blank"
+          }
+        }
+      }
     },
     "alerts": {
       "AlertEnabled": true,
@@ -2886,6 +4378,574 @@
         "Fuel Used",
         "Top Speed"
       ]
+    },
+    "formatSections": {
+      "first": {
+        "Wings": {
+          "LeftModules": {
+            "Row1": "Lap",
+            "Row2": "Last Lap",
+            "Row3": "Session Best",
+            "Row4": "Track Ahead",
+            "Row5": "Track Behind",
+            "Row6": "Delta",
+            "Row8": "Weather",
+            "Row6Double": true,
+            "Row8Double": true
+          },
+          "RightModules": {
+            "Row1": "Pit Loss",
+            "Row2": "Fuel",
+            "Row3": "Fuel Laps Left",
+            "Row4": "Fuel Average",
+            "Row5": "Fuel Time Left",
+            "Row6": "Refuel",
+            "Row7": "Time Remaining",
+            "Row8": "PC Time",
+            "Row9": "Pit Window"
+          }
+        },
+        "OuterMultifunctionModules": {
+          "LeftModules": {
+            "Size": 1,
+            "Row1Layout": 0,
+            "Row2Layout": 1,
+            "Row3Layout": 0,
+            "Row1Modules": {
+              "Column1": "Current Lap",
+              "Column2": "All-Time Best",
+              "Column3": "Blank"
+            },
+            "Row2Modules": {
+              "Column1": "Estimated Lap",
+              "Column2": "Blank",
+              "Column3": "Blank"
+            },
+            "Row3Modules": {
+              "Column1": "Blank",
+              "Column2": "Blank",
+              "Column3": "Blank"
+            }
+          },
+          "RightModules": {
+            "Size": 1,
+            "Row1Layout": 1,
+            "Row2Layout": 0,
+            "Row3Layout": 0,
+            "Row1Modules": {
+              "Column1": "Class Session Best",
+              "Column2": "Blank",
+              "Column3": "Blank"
+            },
+            "Row2Modules": {
+              "Column1": "Fuel Last Lap",
+              "Column2": "Fuel This Lap",
+              "Column3": "Blank"
+            },
+            "Row3Modules": {
+              "Column1": "Blank",
+              "Column2": "Blank",
+              "Column3": "Blank"
+            }
+          }
+        },
+        "OuterModuleData": {
+          "Column1": "Session Name",
+          "Column2": "RPM",
+          "Column3": "Class Ahead",
+          "Column4": "Class Behind"
+        },
+        "OuterBottomModules": {
+          "LeftModules": {
+            "Layout": 3,
+            "Row1Modules": {
+              "Column1": "5 Lap Average",
+              "Column2": "Blank",
+              "Column3": "Blank"
+            }
+          },
+          "RightModules": {
+            "Layout": 3,
+            "Row1Modules": {
+              "Column1": "10 Lap Average",
+              "Column2": "Blank",
+              "Column3": "Blank"
+            }
+          }
+        }
+      },
+      "pages": {
+        "Primary": {
+          "Wings": {
+            "LeftModules": {
+              "Row1": "Lap",
+              "Row2": "Last Lap",
+              "Row3": "Session Best",
+              "Row4": "Track Ahead",
+              "Row5": "Track Behind",
+              "Row6": "Delta",
+              "Row8": "Weather",
+              "Row6Double": true,
+              "Row8Double": true
+            },
+            "RightModules": {
+              "Row1": "Pit Loss",
+              "Row2": "Fuel",
+              "Row3": "Fuel Laps Left",
+              "Row4": "Fuel Average",
+              "Row5": "Fuel Time Left",
+              "Row6": "Refuel",
+              "Row7": "Time Remaining",
+              "Row8": "PC Time",
+              "Row9": "Pit Window"
+            }
+          },
+          "OuterMultifunctionModules": {
+            "LeftModules": {
+              "Size": 1,
+              "Row1Layout": 0,
+              "Row2Layout": 1,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Current Lap",
+                "Column2": "All-Time Best",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Estimated Lap",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Size": 1,
+              "Row1Layout": 1,
+              "Row2Layout": 0,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Class Session Best",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Fuel Last Lap",
+                "Column2": "Fuel This Lap",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          },
+          "OuterModuleData": {
+            "Column1": "Session Name",
+            "Column2": "RPM",
+            "Column3": "Class Ahead",
+            "Column4": "Class Behind"
+          },
+          "OuterBottomModules": {
+            "LeftModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "5 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "10 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          }
+        },
+        "Leaderboard": {
+          "Wings": {
+            "LeftModules": {
+              "Row1": "Lap",
+              "Row2": "Last Lap",
+              "Row3": "Session Best",
+              "Row4": "Track Ahead",
+              "Row5": "Track Behind",
+              "Row6": "Delta",
+              "Row8": "Weather",
+              "Row6Double": true,
+              "Row8Double": true
+            },
+            "RightModules": {
+              "Row1": "Pit Loss",
+              "Row2": "Fuel",
+              "Row3": "Fuel Laps Left",
+              "Row4": "Fuel Average",
+              "Row5": "Fuel Time Left",
+              "Row6": "Refuel",
+              "Row7": "Time Remaining",
+              "Row8": "PC Time",
+              "Row9": "Pit Window"
+            }
+          },
+          "OuterMultifunctionModules": {
+            "LeftModules": {
+              "Size": 1,
+              "Row1Layout": 0,
+              "Row2Layout": 1,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Current Lap",
+                "Column2": "All-Time Best",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Estimated Lap",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Size": 1,
+              "Row1Layout": 1,
+              "Row2Layout": 0,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Class Session Best",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Fuel Last Lap",
+                "Column2": "Fuel This Lap",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          },
+          "OuterModuleData": {
+            "Column1": "Session Name",
+            "Column2": "RPM",
+            "Column3": "Class Ahead",
+            "Column4": "Class Behind"
+          },
+          "OuterBottomModules": {
+            "LeftModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "5 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "10 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          }
+        },
+        "Damage": {
+          "Wings": {
+            "LeftModules": {
+              "Row1": "Lap",
+              "Row2": "Last Lap",
+              "Row3": "Session Best",
+              "Row4": "Track Ahead",
+              "Row5": "Track Behind",
+              "Row6": "Delta",
+              "Row8": "Weather",
+              "Row6Double": true,
+              "Row8Double": true
+            },
+            "RightModules": {
+              "Row1": "Pit Loss",
+              "Row2": "Fuel",
+              "Row3": "Fuel Laps Left",
+              "Row4": "Fuel Average",
+              "Row5": "Fuel Time Left",
+              "Row6": "Refuel",
+              "Row7": "Time Remaining",
+              "Row8": "PC Time",
+              "Row9": "Pit Window"
+            }
+          },
+          "OuterMultifunctionModules": {
+            "LeftModules": {
+              "Size": 1,
+              "Row1Layout": 0,
+              "Row2Layout": 1,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Current Lap",
+                "Column2": "All-Time Best",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Estimated Lap",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Size": 1,
+              "Row1Layout": 1,
+              "Row2Layout": 0,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Class Session Best",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Fuel Last Lap",
+                "Column2": "Fuel This Lap",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          },
+          "OuterModuleData": {
+            "Column1": "Session Name",
+            "Column2": "RPM",
+            "Column3": "Class Ahead",
+            "Column4": "Class Behind"
+          },
+          "OuterBottomModules": {
+            "LeftModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "5 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "10 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          }
+        },
+        "Map": {
+          "Wings": {
+            "LeftModules": {
+              "Row1": "Lap",
+              "Row2": "Last Lap",
+              "Row3": "Session Best",
+              "Row4": "Track Ahead",
+              "Row5": "Track Behind",
+              "Row6": "Delta",
+              "Row8": "Weather",
+              "Row6Double": true,
+              "Row8Double": true
+            },
+            "RightModules": {
+              "Row1": "Pit Loss",
+              "Row2": "Fuel",
+              "Row3": "Fuel Laps Left",
+              "Row4": "Fuel Average",
+              "Row5": "Fuel Time Left",
+              "Row6": "Refuel",
+              "Row7": "Time Remaining",
+              "Row8": "PC Time",
+              "Row9": "Pit Window"
+            }
+          },
+          "OuterMultifunctionModules": {
+            "LeftModules": {
+              "Size": 1,
+              "Row1Layout": 0,
+              "Row2Layout": 1,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Current Lap",
+                "Column2": "All-Time Best",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Estimated Lap",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Size": 1,
+              "Row1Layout": 1,
+              "Row2Layout": 0,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Class Session Best",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Fuel Last Lap",
+                "Column2": "Fuel This Lap",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          },
+          "OuterModuleData": {
+            "Column1": "Session Name",
+            "Column2": "RPM",
+            "Column3": "Class Ahead",
+            "Column4": "Class Behind"
+          },
+          "OuterBottomModules": {
+            "LeftModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "5 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "10 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          }
+        },
+        "Quali": {
+          "Wings": {
+            "LeftModules": {
+              "Row1": "Lap",
+              "Row2": "Last Lap",
+              "Row3": "Session Best",
+              "Row4": "Track Ahead",
+              "Row5": "Track Behind",
+              "Row6": "Delta",
+              "Row8": "Weather",
+              "Row6Double": true,
+              "Row8Double": true
+            },
+            "RightModules": {
+              "Row1": "Pit Loss",
+              "Row2": "Fuel",
+              "Row3": "Fuel Laps Left",
+              "Row4": "Fuel Average",
+              "Row5": "Fuel Time Left",
+              "Row6": "Refuel",
+              "Row7": "Time Remaining",
+              "Row8": "PC Time",
+              "Row9": "Pit Window"
+            }
+          },
+          "OuterMultifunctionModules": {
+            "LeftModules": {
+              "Size": 1,
+              "Row1Layout": 0,
+              "Row2Layout": 1,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Current Lap",
+                "Column2": "All-Time Best",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Estimated Lap",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Size": 1,
+              "Row1Layout": 1,
+              "Row2Layout": 0,
+              "Row3Layout": 0,
+              "Row1Modules": {
+                "Column1": "Class Session Best",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              },
+              "Row2Modules": {
+                "Column1": "Fuel Last Lap",
+                "Column2": "Fuel This Lap",
+                "Column3": "Blank"
+              },
+              "Row3Modules": {
+                "Column1": "Blank",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          },
+          "OuterModuleData": {
+            "Column1": "Session Name",
+            "Column2": "RPM",
+            "Column3": "Class Ahead",
+            "Column4": "Class Behind"
+          },
+          "OuterBottomModules": {
+            "LeftModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "5 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            },
+            "RightModules": {
+              "Layout": 3,
+              "Row1Modules": {
+                "Column1": "10 Lap Average",
+                "Column2": "Blank",
+                "Column3": "Blank"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

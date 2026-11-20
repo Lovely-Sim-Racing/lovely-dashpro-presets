@@ -16,7 +16,8 @@
 
   let S = null;   // editor-schema.json
   let IMG = null; // images/index.json
-  const state = { preset: null, name: '', page: 0, tab: 'pages', layoutMode: false, preview: true, lrSession: 'Practice', undo: [], redo: [] };
+  // screen: the screen size the preset is shown on (a view choice, like preview: never saved in the preset)
+  const state = { preset: null, name: '', page: 0, tab: 'pages', layoutMode: false, preview: true, screen: 'Standard', lrSession: 'Practice', undo: [], redo: [] };
 
   // ---------------------------------------------------------------- small helpers
   const $ = (s, r = document) => r.querySelector(s);
@@ -59,7 +60,7 @@
 
   // ---------------------------------------------------------------- storage, undo
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ preset: state.preset, name: state.name, page: state.page, tab: state.tab, preview: state.preview })); } catch (e) { /* private mode: no autosave */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ preset: state.preset, name: state.name, page: state.page, tab: state.tab, preview: state.preview, screen: state.screen })); } catch (e) { /* private mode: no autosave */ }
   }
 
   function restore() {
@@ -74,6 +75,7 @@
       state.page = clamp(saved.page || 0, 0, state.preset.PagesLayout.Pages.length - 1);
       state.tab = ['pages', 'alerts', 'lapReview'].includes(saved.tab) ? saved.tab : 'pages';
       state.preview = saved.preview !== false;
+      if (screenAvailable(saved.screen)) state.screen = saved.screen;
       return true;
     } catch (e) { return false; }
   }
@@ -140,6 +142,16 @@
     return out;
   }
 
+  // The XL / MXL / UXL sections (Wings, outer columns) a page doesn't have come from the Dash Pro Default page of the
+  // same name, else its first page, as the plugin fills them (DashProHelper.WithFormatSections)
+  function withFormatSections(layout, raw, name) {
+    const F = S.defaults.formatSections;
+    if (!F) return layout;
+    const source = (F.pages && F.pages[name]) || F.first || {};
+    for (const key of Object.keys(source)) if (!raw || raw[key] == null) layout[key] = clone(source[key]);
+    return layout;
+  }
+
   // Reads a preset (parsed JSON) as the plugin would import it. problems: can't be used; warnings: worth a look
   function normalize(p) {
     const problems = [];
@@ -154,7 +166,11 @@
     const out = {
       Format: S.preset.format,
       Version: S.preset.version,
-      PagesLayout: { Pages: pages.map((pg) => ({ Name: isObj(pg) && typeof pg.Name === 'string' ? pg.Name : '', Layout: fill(S.defaults.page, isObj(pg) ? pg.Layout : null) })) },
+      PagesLayout: { Pages: pages.map((pg) => {
+        const name = isObj(pg) && typeof pg.Name === 'string' ? pg.Name : '';
+        const raw = isObj(pg) && isObj(pg.Layout) ? pg.Layout : null;
+        return { Name: name, Layout: withFormatSections(fill(S.defaults.page, raw), raw, name) };
+      }) },
       AlertsNotifications: fill(S.defaults.alerts, p.AlertsNotifications),
       LapReview: fillLapReview(p.LapReview),
     };
@@ -241,11 +257,35 @@
     return missing.length <= 1 ? missing.join('') : `${missing.slice(0, -1).join(', ')} or ${missing[missing.length - 1]}`;
   };
   const allowed = (kind) => (kind === 'lapReview' ? S.modules.lapReview : S.modules[kind]) || [];
-  const frameFor = (barMode) => S.geometry.frames[clamp(barMode, 0, S.geometry.frames.length - 1)];
+
+  // Screen sizes (options.screens): the ones with a dashboard have their geometry in geometry.screens. The Standard's
+  // is also at the top of geometry (an older schema only has that).
+  const screenAvailable = (name) => name === 'Standard' || !!(S && S.geometry.screens && S.geometry.screens[name]);
+  const screenGeo = () => (S.geometry.screens && S.geometry.screens[state.screen])
+    || { width: S.geometry.width, height: S.geometry.height, frames: S.geometry.frames, lapReviewFullScreen: S.geometry.lapReviewFullScreen };
+  const isStandard = () => state.screen === 'Standard';
+  const frameFor = (barMode) => { const frames = screenGeo().frames; return frames[clamp(barMode, 0, frames.length - 1)]; };
+
+  // Under a dash that doesn't show some slots (the MXL: wing rows 8-9, the bottom modules): a tray with them, so they
+  // stay editable for the other sizes
+  const TRAY_GAP = 16, TRAY_HEIGHT = 130;
+  const hasTray = (L) => frameFor(L.SidebarTopbar.BarMode).showsBottom === false;
+
+  function renderScreenSwitch() {
+    const box = $('#screenSwitch');
+    if (!box) return;
+    const screens = (S.options.screens || [{ name: 'Standard', description: '854 x 480 - Lovely Dash Pro', available: true }]);
+    box.replaceChildren(el('div', { class: 'segmented' }, screens.map((s) => el('button', {
+      type: 'button', class: 'btn small' + (s.name === state.screen ? ' selected' : ''), disabled: !screenAvailable(s.name),
+      title: s.description + (screenAvailable(s.name) ? '' : ' (coming soon)'),
+      onclick: () => { if (s.name !== state.screen) { state.screen = s.name; save(); render(); } },
+    }, s.name))));
+  }
 
   // ---------------------------------------------------------------- rendering: shell
   function render() {
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === state.tab));
+    renderScreenSwitch();
     closePicker();
     const main = $('#main');
     const scroll = window.scrollY;
@@ -284,13 +324,17 @@
     return el('div', { class: 'section-title' }, text, right ? el('div', { class: 'right' }, right) : null);
   }
 
-  // The dash: an 854x480 canvas scaled to the width available
-  function dashCanvas(parent, extraClass) {
-    const fit = el('div', { class: 'dash-fit' });
-    const dash = el('div', { class: 'dash ' + (state.preview ? 'preview' : 'boxes') + (extraClass ? ' ' + extraClass : '') });
+  // The dash: the screen size's canvas (854x480 Standard, 1280x400 MXL; tray: with the tray under it) scaled to the
+  // width available
+  function dashCanvas(parent, extraClass, tray) {
+    const g = screenGeo();
+    const w = g.width, h = g.height + (tray ? TRAY_GAP + TRAY_HEIGHT : 0);
+    const fit = el('div', { class: 'dash-fit', style: { aspectRatio: `${w} / ${h}` } });
+    const dash = el('div', { class: 'dash ' + (state.preview ? 'preview' : 'boxes') + (extraClass ? ' ' + extraClass : ''), style: { width: w + 'px', height: h + 'px' } });
+    if (tray) dash.style.overflow = 'visible';
     fit.append(dash);
     parent.append(el('div', { class: 'dash-frame' }, fit));
-    const resize = () => { dash.style.transform = `scale(${fit.clientWidth / S.geometry.width})`; };
+    const resize = () => { dash.style.transform = `scale(${fit.clientWidth / w})`; };
     new ResizeObserver(resize).observe(fit);
     requestAnimationFrame(resize);
     return dash;
@@ -479,10 +523,13 @@
     const slotOpts = { inert: opts.inert || state.layoutMode && opts.panels, dim: opts.dim };
     const staticOpacity = opts.dim != null ? opts.dim : (state.layoutMode && opts.panels ? (state.preview ? 0.2 : 0.15) : null);
 
-    if (f.topbar) addSlot(dash, { zone: 'Topbar', kind: 'topbar', box: f.topbar, get: () => bars.TopbarPage, set: (v) => { bars.TopbarPage = v; }, image: (n) => IMG.topbar[n] }, slotOpts);
+    // The bars and Full Screen pages: the Standard's images, or the screen size's own renders (images/screens/<size>)
+    const std = isStandard();
+    const sized = (kind) => std ? IMG[kind] : (IMG.screens && IMG.screens[state.screen] && IMG.screens[state.screen][kind]) || {};
+    if (f.topbar) addSlot(dash, { zone: 'Topbar', kind: 'topbar', box: f.topbar, get: () => bars.TopbarPage, set: (v) => { bars.TopbarPage = v; }, image: (n) => sized('topbar')[n] }, slotOpts);
     if (f.leftSidebar) {
-      addSlot(dash, { zone: 'Left sidebar', kind: 'sidebar', box: f.leftSidebar, vertical: true, get: () => bars.LeftSidebarPage, set: (v) => { bars.LeftSidebarPage = v; }, image: (n) => IMG.sidebar[n] && IMG.sidebar[n].left }, slotOpts);
-      addSlot(dash, { zone: 'Right sidebar', kind: 'sidebar', box: f.rightSidebar, vertical: true, get: () => bars.RightSidebarPage, set: (v) => { bars.RightSidebarPage = v; }, image: (n) => IMG.sidebar[n] && IMG.sidebar[n].right }, slotOpts);
+      addSlot(dash, { zone: 'Left sidebar', kind: 'sidebar', box: f.leftSidebar, vertical: true, get: () => bars.LeftSidebarPage, set: (v) => { bars.LeftSidebarPage = v; }, image: (n) => sized('sidebar')[n] && sized('sidebar')[n].left }, slotOpts);
+      addSlot(dash, { zone: 'Right sidebar', kind: 'sidebar', box: f.rightSidebar, vertical: true, get: () => bars.RightSidebarPage, set: (v) => { bars.RightSidebarPage = v; }, image: (n) => sized('sidebar')[n] && sized('sidebar')[n].right }, slotOpts);
     }
 
     if (L.PageLayout === 1) {
@@ -492,9 +539,12 @@
         // By name (FullScreen), else by number (FullScreenPage, older presets); saved both ways, like the plugin
         get: () => fs.includes(L.FullScreen) ? L.FullScreen : fs[clamp(L.FullScreenPage, 0, fs.length - 1)],
         set: (v) => { const i = fs.indexOf(v); if (i >= 0) { L.FullScreenPage = i; L.FullScreen = v; } },
-        image: (n) => IMG.fullScreen[n],
+        image: (n) => sized('fullScreen')[n],
       }, slotOpts);
       if (opts.panels && state.layoutMode) addPanel(dash, f.fullScreen, el('div', { class: 'caption' }, 'Full Screen has no layout options. Switch to Modules to pick the page.'));
+      // The wings stay either side of a Full Screen page; their rows off screen go to the tray (no bottom modules here)
+      const hiddenRows = drawWings(dash, L, f, slotOpts, opts.panels);
+      if (f.showsBottom === false && opts.tray) drawTray(dash, L, f, hiddenRows, slotOpts, opts.panels, false);
       return;
     }
 
@@ -519,65 +569,198 @@
       if (opts.panels && state.layoutMode) mfmPanel(dash, zone, side, box);
     }
 
-    drawCentral(dash, L, f.centralTop, slotOpts, staticOpacity, opts.panels);
+    drawCentral(dash, L, f, slotOpts, staticOpacity, opts.panels);
 
     const data = L.ModuleData;
     f.dataRow.forEach((box, i) => addSlot(dash, { zone: 'Data row', kind: 'data', box, get: () => data[`Column${i + 1}`], set: (v) => { data[`Column${i + 1}`] = v; }, image: dataImage(38) }, slotOpts));
 
-    for (const [zone, side, box] of [['Bottom left', L.BottomModules.LeftModules, f.bottomLeft], ['Bottom right', L.BottomModules.RightModules, f.bottomRight]]) {
+    // Wings: rows that don't fit the screen go to the tray, with the bottom modules
+    const hidden = drawWings(dash, L, f, slotOpts, opts.panels);
+
+    if (f.showsBottom === false) {
+      if (opts.tray) drawTray(dash, L, f, hidden, slotOpts, opts.panels, true);
+      return;
+    }
+
+    drawBottom(dash, L, f.bottomLeft, f.bottomRight, slotOpts, opts.panels);
+  }
+
+  // Wings (XL / MXL / UXL), on modular and Full Screen pages: returns the rows that don't fit the screen (the MXL's 8-9)
+  function drawWings(dash, L, f, slotOpts, panels) {
+    if (!f.leftWing || !L.Wings) return [];
+    return [...drawWing(dash, L, 'Left wing', 'LeftModules', f.leftWing, f, slotOpts, panels),
+      ...drawWing(dash, L, 'Right wing', 'RightModules', f.rightWing, f, slotOpts, panels)];
+  }
+
+  // A wing's rows as runs: a single row, or a double (the row and the one below)
+  const WING_ROWS = 9;
+  function wingBlocks(side) {
+    const blocks = [];
+    for (let row = 1; row <= WING_ROWS; row++) {
+      const span = row < WING_ROWS && side[`Row${row}Double`] === true ? 2 : 1;
+      blocks.push({ row, span });
+      row += span - 1;
+    }
+    return blocks;
+  }
+
+  // A wing edit, in the plugin's key order: Row1-9 (empty ones left out), then the doubles that are on
+  function editWing(side, fn) {
+    fn(side);
+    const rows = {}, doubles = {}, rest = {};
+    for (const k of Object.keys(side)) {
+      if (/^Row\dDouble$/.test(k)) { if (side[k] === true) doubles[k] = true; }
+      else if (/^Row\d$/.test(k)) { if (side[k] != null) rows[k] = side[k]; }
+      else rest[k] = side[k];
+    }
+    for (const k of Object.keys(side)) delete side[k];
+    for (let n = 1; n <= WING_ROWS; n++) if (rows[`Row${n}`] != null) side[`Row${n}`] = rows[`Row${n}`];
+    for (let n = 1; n < WING_ROWS; n++) if (doubles[`Row${n}Double`]) side[`Row${n}Double`] = true;
+    Object.assign(side, rest);
+  }
+
+  const wingRowBox = (wing, f, row, span) => ({ x: wing.x, y: wing.y + (row - 1) * f.wingRowStep, w: wing.w, h: f.wingRowHeight + (span - 1) * f.wingRowStep });
+
+  // A wing's rows that fit the screen; returns the ones that don't. Layout mode: each row Single / Double, a + between
+  // two single rows joins them, clicking a double splits it.
+  function drawWing(dash, L, zone, key, wing, f, slotOpts, panels) {
+    const side = L.Wings[key] || (L.Wings[key] = {});
+    const hidden = [];
+    const blocks = wingBlocks(side);
+    blocks.forEach((b, i) => {
+      if (b.row + b.span - 1 > f.wingRows) { hidden.push({ zone, side, ...b }); return; }
+      const box = wingRowBox(wing, f, b.row, b.span);
+      addSlot(dash, { zone, kind: 'data', box, get: () => side[`Row${b.row}`], set: (v) => editWing(side, (s) => { s[`Row${b.row}`] = v; }), image: dataImage(b.span === 2 ? 86 : 38) }, slotOpts);
+      if (!(panels && state.layoutMode)) return;
+      const panel = addPanel(dash, box, el('div', { class: 'caption' }, b.span === 2 ? 'Double' : 'Single'));
+      if (b.span === 2) {
+        panel.classList.add('wing-block'); panel.title = 'Split into two rows';
+        panel.addEventListener('click', () => change(() => editWing(side, (s) => { delete s[`Row${b.row}Double`]; })));
+      }
+      const next = blocks[i + 1];
+      if (b.span === 1 && next && next.span === 1 && next.row <= f.wingRows) {
+        const cy = box.y + box.h + (f.wingRowStep - f.wingRowHeight) / 2;
+        dash.append(place(el('button', { type: 'button', class: 'wing-join', title: 'Join with the row below (a double)', onclick: () => change(() => editWing(side, (s) => { s[`Row${b.row}Double`] = true; })) }, '+'),
+          { x: box.x + box.w / 2 - 9, y: cy - 9, w: 18, h: 18 }));
+      }
+    });
+    return hidden;
+  }
+
+  // Under the dash: the slots this size doesn't show, still editable for the other sizes. Left wing rows, the bottom
+  // modules (modular pages only), right wing rows.
+  function drawTray(dash, L, f, hidden, slotOpts, panels, bottom) {
+    const top = screenGeo().height + TRAY_GAP;
+    addStatic(dash, { x: 0, y: top, w: screenGeo().width, h: TRAY_HEIGHT }, null, { background: 'var(--line-faint)', radius: 8 });
+    dash.append(place(el('div', { class: 'tray-title' }, `NOT SHOWN ON THE ${state.screen.toUpperCase()}  ·  kept for the other screen sizes`), { x: 14, y: top + 8, w: 800, h: 18 }));
+    const y = top + 34;
+    let x = 14;
+    const wingRow = (h) => {
+      const label = `${h.zone} ${h.span === 2 ? `${h.row}-${h.row + 1}` : h.row}`;
+      dash.append(place(el('div', { class: 'tray-label' }, label), { x, y, w: 140, h: 16 }));
+      addSlot(dash, { zone: `${h.zone} (row ${h.row})`, kind: 'data', box: { x, y: y + 20, w: 140, h: 38 }, get: () => h.side[`Row${h.row}`], set: (v) => editWing(h.side, (s) => { s[`Row${h.row}`] = v; }), image: dataImage(38) }, slotOpts);
+      if (panels && state.layoutMode && h.span === 2) {
+        dash.append(place(el('button', { type: 'button', class: 'wing-split', onclick: () => change(() => editWing(h.side, (s) => { delete s[`Row${h.row}Double`]; })) }, 'Split'), { x, y: y + 64, w: 40, h: 16 }));
+      }
+      x += 150;
+    };
+    hidden.filter((h) => h.zone === 'Left wing').forEach(wingRow);
+    if (bottom) {
+      const W = S.geometry.rows.small.layouts[0].reduce((m, c) => Math.max(m, c.x + c.w), 0) || 290;
+      const left = { x, y, w: W, h: S.geometry.rows.small.rowHeight };
+      const right = { x: x + W + 10, y, w: W, h: S.geometry.rows.small.rowHeight };
+      drawBottom(dash, L, left, right, slotOpts, panels);
+      x = right.x + W + 10;
+    }
+    hidden.filter((h) => h.zone === 'Right wing').forEach(wingRow);
+  }
+
+  function drawBottom(dash, L, leftBox, rightBox, slotOpts, panels) {
+    for (const [zone, side, box] of [['Bottom left', L.BottomModules.LeftModules, leftBox], ['Bottom right', L.BottomModules.RightModules, rightBox]]) {
       const row = side.Row1Modules;
       if (row) {
         for (const c of rowCells(false, side.Layout, box.x, box.y, 1)) {
           addSlot(dash, { zone, kind: 'module', box: c.box, get: () => row[`Column${c.column}`], set: (v) => { row[`Column${c.column}`] = v; }, image: moduleImage(c.size) }, slotOpts);
         }
       }
-      if (opts.panels && state.layoutMode) {
+      if (panels && state.layoutMode) {
         addPanel(dash, box, el('div', { class: 'head' }, zone), pictoRow(S.options.rowLayouts.map((o) => o.spans), side.Layout, (i) => change(() => { side.Layout = i; })));
       }
     }
   }
 
-  function drawCentral(dash, L, top, slotOpts, staticOpacity, panels) {
+  // The Central column at the frame's x and scale (the MXL draws it 342/326 bigger and shows only the rows that fit:
+  // a run of spans that adds up to 3 at most)
+  function drawCentral(dash, L, f, slotOpts, staticOpacity, panels) {
     const C = S.geometry.central;
+    const top = f.centralTop;
+    const cx = f.centralX != null ? f.centralX : C.x;
+    const k = f.centralScale != null ? f.centralScale : 1;
     const central = L.CentralColumn;
     const inputs = central.ThrottleBrakeToggle === 1;
     const sectors = !!central.SectorBar;
+    const W = C.width * k, IH = C.inputsHeight * k;
     if (state.preview) {
       const key = 'gear' + (inputs ? '-inputs' : '') + (sectors ? '-sectors' : '');
-      addStatic(dash, { x: C.x, y: top, w: C.width, h: C.inputsHeight }, null, { image: IMG.central[key], opacity: staticOpacity, radius: 0, background: 'transparent' });
+      addStatic(dash, { x: cx, y: top, w: W, h: IH }, null, { image: IMG.central[key], opacity: staticOpacity, radius: 0, background: 'transparent' });
     } else {
-      const shift = sectors ? C.sectorBarShift : 0;
+      const shift = sectors ? C.sectorBarShift * k : 0;
       if (sectors) {
-        const seg = (C.width + C.sectorGap) / 3 - C.sectorGap;
-        for (let i = 0; i < 3; i++) addStatic(dash, { x: C.x + i * (seg + C.sectorGap), y: top, w: seg, h: C.sectorBarHeight }, null, { background: 'var(--line)', radius: 2, opacity: staticOpacity });
+        const gap = C.sectorGap * k;
+        const seg = (W + gap) / 3 - gap;
+        for (let i = 0; i < 3; i++) addStatic(dash, { x: cx + i * (seg + gap), y: top, w: seg, h: C.sectorBarHeight * k }, null, { background: 'var(--line)', radius: 2, opacity: staticOpacity });
       }
-      const gear = { x: C.x + (inputs ? C.gearInset : 0), y: top + shift, w: inputs ? C.width - 2 * C.gearInset : C.width, h: C.inputsHeight - shift };
-      addStatic(dash, gear, '2', { class: 'gear', font: inputs ? 110 : 130, opacity: staticOpacity });
+      const inset = C.gearInset * k;
+      const gear = { x: cx + (inputs ? inset : 0), y: top + shift, w: inputs ? W - 2 * inset : W, h: IH - shift };
+      addStatic(dash, gear, '2', { class: 'gear', font: (inputs ? 110 : 130) * k, opacity: staticOpacity });
       if (inputs) {
-        for (const x of [C.x, C.x + C.width - C.inputBarWidth]) addStatic(dash, { x, y: top + shift, w: C.inputBarWidth, h: C.inputsHeight - shift }, null, { background: 'var(--line)', opacity: staticOpacity });
+        const bw = C.inputBarWidth * k;
+        for (const x of [cx, cx + W - bw]) addStatic(dash, { x, y: top + shift, w: bw, h: IH - shift }, null, { background: 'var(--line)', opacity: staticOpacity });
       }
     }
 
     // Data rows: each number of the layout is a row span (38 tall, 48 apart)
     const opts = S.options.centralLayouts;
-    const spans = opts[clamp(central.RowLayout, 0, opts.length - 1)].spans;
-    let y = top + C.rowsOffset;
+    const mxl = f.showsBottom === false;
+    const spans = mxl ? mxlSpans(opts[clamp(central.RowLayout, 0, opts.length - 1)].spans) : opts[clamp(central.RowLayout, 0, opts.length - 1)].spans;
+    let y = top + C.rowsOffset * k;
     spans.forEach((span, i) => {
-      const h = C.rowHeight + C.rowPitch * (span - 1);
+      const h = (C.rowHeight + C.rowPitch * (span - 1)) * k;
       const rows = central.CentralRowModules;
-      addSlot(dash, { zone: 'Central column', kind: 'data', box: { x: C.x + C.rowInset, y, w: C.rowWidth, h }, get: () => rows[`Row${i + 1}`], set: (v) => { rows[`Row${i + 1}`] = v; }, image: dataImage(h) }, slotOpts);
-      y += C.rowPitch * span;
+      addSlot(dash, { zone: 'Central column', kind: 'data', box: { x: cx + C.rowInset * k, y, w: C.rowWidth * k, h }, get: () => rows[`Row${i + 1}`], set: (v) => { rows[`Row${i + 1}`] = v; }, image: dataImage(span === 1 ? 38 : 38 + 48 * (span - 1)) }, slotOpts);
+      y += C.rowPitch * span * k;
     });
 
     if (panels && state.layoutMode) {
-      addPanel(dash, { x: C.x, y: top, w: C.width, h: C.inputsHeight },
+      addPanel(dash, { x: cx, y: top, w: W, h: IH },
         el('div', { style: { margin: 'auto 0', display: 'grid', gap: '10px' } },
           toggle('Show Sectors', sectors, (v) => change(() => { central.SectorBar = v; })),
           toggle('Show Inputs', inputs, (v) => change(() => { central.ThrottleBrakeToggle = v ? 1 : 0; }))));
-      addPanel(dash, { x: C.x, y: top + 188, w: C.width, h: 238 },
+      const rowsTop = top + 188 * k;
+      const rowsH = k === 1 ? 238 : screenGeo().height - rowsTop - 10;
+      // MXL: its three layouts (1-1-1, 2-1, 1-2). A layout that already shows as the one picked is kept, so the other
+      // sizes keep their rows
+      const picks = mxl
+        ? MXL_CENTRAL_LAYOUTS.map((i) => { const shown = mxlSpans(opts[i].spans); const on = shown.join() === spans.join(); return pictogram(shown, true, on, () => { if (!on) change(() => { central.RowLayout = i; }); }); })
+        : opts.map((o, i) => pictogram(o.spans, true, central.RowLayout === i, () => change(() => { central.RowLayout = i; })));
+      addPanel(dash, { x: cx, y: rowsTop, w: W, h: rowsH },
         el('div', { class: 'head' }, 'Rows'),
-        el('div', { class: 'picto-grid' }, opts.map((o, i) => pictogram(o.spans, true, central.RowLayout === i, () => change(() => { central.RowLayout = i; })))));
+        el('div', { class: 'picto-grid', style: mxl ? { gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: '1fr' } : null }, picks));
     }
+  }
+
+  // The MXL's Central shows three rows: a layout's spans cut to 3 (a double that doesn't fit shows as a single, as the
+  // dash draws it). The layouts that show each MXL choice first: 1-1-1-1-1, 2-1-1-1, 1-2-1-1 (as the plugin)
+  const MXL_CENTRAL_LAYOUTS = [0, 1, 2];
+  function mxlSpans(spans) {
+    const shown = [];
+    let used = 0;
+    for (const span of spans) {
+      if (used >= 3) break;
+      const s = Math.min(span, 3 - used);
+      shown.push(s); used += s;
+    }
+    return shown;
   }
 
   function mfmPanel(dash, zone, side, box) {
@@ -662,8 +845,9 @@
       el('div', { class: 'group' }, el('span', { class: 'label' }, 'Layout'), segmented(S.options.pageLayouts, L.PageLayout, (i) => change(() => { L.PageLayout = i; }))),
       el('div', { class: 'group' }, el('span', { class: 'label' }, 'Bars'), segmented(BAR_LABELS, barIndex, (i) => change(() => { L.SidebarTopbar.BarMode = BAR_ORDER[i]; })))));
 
-    const dash = dashCanvas(main);
-    drawPage(dash, L, { panels: true });
+    const tray = hasTray(L);
+    const dash = dashCanvas(main, null, tray);
+    drawPage(dash, L, { panels: true, tray });
     main.append(el('p', { class: 'sub', style: { color: 'var(--muted)', marginTop: '10px' } },
       state.layoutMode ? 'Pick each zone\'s size and row layouts.' : 'Click a slot to pick its module. Drag a module onto another slot to swap them.'));
   }
@@ -853,6 +1037,9 @@
     const L = layout();
     const colors = (S.settings.lapReview.options.find((o) => o.key === 'Colors').choices.find((c) => c.value === LR.Colors) || { label: 'Normal' }).label;
     const lrImages = IMG.lapReview[colors] || IMG.lapReview.Normal;
+    // Another screen size: its own band, Full Screen panels and tiles (the Strip's tiles are the Standard's size)
+    const sizedLR = isStandard() ? lrImages : ((IMG.screens && IMG.screens[state.screen] && IMG.screens[state.screen].lapReview) || {});
+    const lrSized = isStandard() ? lrImages : (sizedLR[colors] || sizedLR.Normal || {});
 
     main.append(el('div', { class: 'bar' },
       el('div', { class: 'sessions' }, SESSIONS.map((s) => {
@@ -884,14 +1071,15 @@
     const lock = on ? {} : { locked: true };
     const f = frameFor(L.SidebarTopbar.BarMode);
     if (fullScreen) {
-      const g = S.geometry.lapReviewFullScreen[ses.FullScreenSectors ? 'sectors' : 'modules'];
-      if (state.preview) addStatic(dash, g.panel, null, { image: ses.FullScreenSectors ? lrImages.panelSectors : lrImages.panelModules, radius: 0, background: 'transparent', opacity: on ? null : 0.35 });
+      const g = screenGeo().lapReviewFullScreen[ses.FullScreenSectors ? 'sectors' : 'modules'];
+      const panelImage = ses.FullScreenSectors ? lrSized.panelSectors : lrSized.panelModules;
+      if (state.preview && panelImage) addStatic(dash, g.panel, null, { image: panelImage, radius: 0, background: 'transparent', opacity: on ? null : 0.35 });
       else {
         addStatic(dash, g.panel, null, { background: '#262626', radius: 4, opacity: on ? null : 0.35 });
         addStatic(dash, g.headline, 'Lap Time and Lap Delta', { font: 24, opacity: on ? null : 0.35 });
         if (g.sectors) addStatic(dash, g.sectors, 'Sectors', { font: 20, opacity: on ? null : 0.35 });
       }
-      const tile = (n) => lrImages.fullScreen && lrImages.fullScreen[n];
+      const tile = (n) => lrSized.fullScreen ? lrSized.fullScreen[n] : null;
       const listSlot = (arr, i, zone, box) => addSlot(dash, {
         zone, kind: 'lapReview', box, image: tile,
         get: () => (ses[arr] || [])[i] || 'Blank',
@@ -901,7 +1089,8 @@
       g.bottom.forEach((box, i) => listSlot('FullScreenBottom', i, 'Bottom row', box));
     } else {
       const band = f.alertBand;
-      if (state.preview) addStatic(dash, band, null, { image: lrImages.band[String(L.SidebarTopbar.BarMode)], radius: 0, background: 'transparent', opacity: on ? null : 0.35 });
+      const bandImage = lrSized.band && lrSized.band[String(L.SidebarTopbar.BarMode)];
+      if (state.preview && bandImage) addStatic(dash, band, null, { image: bandImage, radius: 0, background: 'transparent', opacity: on ? null : 0.35 });
       else addStatic(dash, band, null, { background: '#262626', radius: 4, opacity: on ? null : 0.35 });
       const G = S.geometry.lapReviewStrip;
       const spans = layouts.find((l) => l.name === stripLayout).spans;
@@ -911,7 +1100,7 @@
         const w = span * G.columnWidth + (span - 1) * G.columnGap;
         const size = `${w}x${G.height}`;
         addSlot(dash, {
-          zone: 'Strip', kind: 'lapReview', box: { x, y, w, h: G.height }, image: (n) => lrImages[size] && lrImages[size][n],
+          zone: 'Strip', kind: 'lapReview', box: { x, y, w, h: G.height }, image: (n) => lrImages[size] ? lrImages[size][n] : null,
           get: () => ((ses.StripModules || {})[layoutKey(stripLayout)] || [])[i] || 'Blank',
           set: (v) => { const m = ses.StripModules || (ses.StripModules = {}); const k = layoutKey(stripLayout); const a = m[k] || (m[k] = []); while (a.length <= i) a.push('Blank'); a[i] = v; },
         }, lock);
