@@ -1,6 +1,6 @@
 {
   "scale": 2,
-  "version": "2026-11-23.1933",
+  "version": "2026-11-23.1956",
   "topbar": {
     "Delta": "topbar/delta.png",
     "Track Gaps": "topbar/track-gaps.png",
@@ -588,7 +588,77 @@
   },
   "mfm": {
     "left": "mfm/left.png",
-    "right": "mfm/right.png"
+    "right": "mfm/right.png",
+    "pinned": {
+      "Lap Times": {
+        "left": "mfm/pinned/lap-times-left.png",
+        "right": "mfm/pinned/lap-times-right.png"
+      },
+      "Sectors": {
+        "left": "mfm/pinned/sectors-left.png",
+        "right": "mfm/pinned/sectors-right.png"
+      },
+      "Relative": {
+        "left": "mfm/pinned/relative-left.png",
+        "right": "mfm/pinned/relative-right.png"
+      },
+      "Standings": {
+        "left": "mfm/pinned/standings-left.png",
+        "right": "mfm/pinned/standings-right.png"
+      },
+      "Tire & Wheel": {
+        "left": "mfm/pinned/tire-and-wheel-left.png",
+        "right": "mfm/pinned/tire-and-wheel-right.png"
+      },
+      "Tire & Wheel AVG": {
+        "left": "mfm/pinned/tire-and-wheel-avg-left.png",
+        "right": "mfm/pinned/tire-and-wheel-avg-right.png"
+      },
+      "Damage": {
+        "left": "mfm/pinned/damage-left.png",
+        "right": "mfm/pinned/damage-right.png"
+      },
+      "Status": {
+        "left": "mfm/pinned/status-left.png",
+        "right": "mfm/pinned/status-right.png"
+      },
+      "Map": {
+        "left": "mfm/pinned/map-left.png",
+        "right": "mfm/pinned/map-right.png"
+      },
+      "Track Opponents": {
+        "left": "mfm/pinned/track-opponents-left.png",
+        "right": "mfm/pinned/track-opponents-right.png"
+      },
+      "Class Opponents": {
+        "left": "mfm/pinned/class-opponents-left.png",
+        "right": "mfm/pinned/class-opponents-right.png"
+      },
+      "Radar": {
+        "left": "mfm/pinned/radar-left.png",
+        "right": "mfm/pinned/radar-right.png"
+      },
+      "Tire History": {
+        "left": "mfm/pinned/tire-history-left.png",
+        "right": "mfm/pinned/tire-history-right.png"
+      },
+      "iRating": {
+        "left": "mfm/pinned/irating-left.png",
+        "right": "mfm/pinned/irating-right.png"
+      },
+      "Telemetry": {
+        "left": "mfm/pinned/telemetry-left.png",
+        "right": "mfm/pinned/telemetry-right.png"
+      },
+      "Lap History": {
+        "left": "mfm/pinned/lap-history-left.png",
+        "right": "mfm/pinned/lap-history-right.png"
+      },
+      "Pit Loss": {
+        "left": "mfm/pinned/pit-loss-left.png",
+        "right": "mfm/pinned/pit-loss-right.png"
+      }
+    }
   },
   "central": {
     "gear": "central/gear.png",
@@ -1194,5 +1264,5 @@
       }
     }
   },
-  "plugin": "4.2.0.0"
+  "plugin": "4.3.0.0"
 }

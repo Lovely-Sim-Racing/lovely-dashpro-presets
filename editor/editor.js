@@ -539,6 +539,11 @@
   }
 
   const moduleImage = (size) => (name) => IMG.module[size] && IMG.module[size][name];
+  // An MFM zone's preview: the page it's pinned to (images/mfm/pinned), else the plain MFM image (follows the Modules tab)
+  const mfmImage = (side, which) => {
+    const pinned = side.MFMPinned && IMG.mfm.pinned && IMG.mfm.pinned[side.MFMPage];
+    return (pinned && pinned[which]) || IMG.mfm[which];
+  };
   const dataImage = (h) => (name) => IMG.data[`140x${h}`] && IMG.data[`140x${h}`][name];
 
   // Draws a page layout L. opts: inert (no editing: the Lap Review's underlay), dim (opacity), panels (Layout mode)
@@ -579,7 +584,7 @@
     const zones = [['Left modules', L.MultifunctionModules.LeftModules, f.leftModules, 'left'], ['Right modules', L.MultifunctionModules.RightModules, f.rightModules, 'right']];
     for (const [zone, side, box, which] of zones) {
       if (side.Size === 2) {
-        if (state.preview) addStatic(dash, box, null, { image: IMG.mfm[which], opacity: staticOpacity, radius: 0, background: 'transparent' });
+        if (state.preview) addStatic(dash, box, null, { image: mfmImage(side, which), opacity: staticOpacity, radius: 0, background: 'transparent' });
         else if (slotOpts.inert) addStatic(dash, box, 'Multi Function Module (MFM)\nConfigure in the Modules Tab', { opacity: staticOpacity, font: 14 }).style.whiteSpace = 'pre-line';
         else mfmPin(dash, side, box, which);
       } else {
