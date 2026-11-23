@@ -337,7 +337,8 @@
       const frame = el('div', { class: 'dash-frame' + (cls ? ' ' + cls : '') }, fit);
       frame.style.setProperty('--dash-w', (g.width + 20) + 'px');   // its real size, frame included (the CSS caps it)
       parent.append(frame);
-      const resize = () => { c.style.transform = `scale(${fit.clientWidth / g.width})`; };
+      // --inv: the inverse of the scale, so the Join / Split pills keep their size on screen
+      const resize = () => { const k = fit.clientWidth / g.width; c.style.transform = `scale(${k})`; if (k > 0) c.style.setProperty('--inv', 1 / k); };
       new ResizeObserver(resize).observe(fit);
       requestAnimationFrame(resize);
       return c;
@@ -692,29 +693,44 @@
 
   const wingRowBox = (wing, f, row, span) => ({ x: wing.x, y: wing.y + (row - 1) * f.wingRowStep, w: wing.w, h: f.wingRowHeight + (span - 1) * f.wingRowStep });
 
-  // A wing's rows that fit the screen; returns the ones that don't. Layout mode: each row Single / Double, a + between
-  // two single rows joins them, clicking a double splits it.
+  // A pill button centred on (cx, cy), the same size on screen at any dash scale (--inv), but never wider than its row
+  // (rowWidth, dash px: --cap) when the dash is drawn small
+  function pill(dash, cx, cy, text, cls, title, onClick, rowWidth) {
+    const p = place(el('button', { type: 'button', class: 'row-pill ' + cls, title, onclick: onClick }, text), { x: cx - 28, y: cy - 9, w: 56, h: 18 });
+    p.style.setProperty('--cap', Math.max(0.3, (rowWidth - 8) / 56));
+    dash.append(p);
+  }
+
+  // Layout mode over a wing / Central row: "Single", or "Double" with a dashed line across its middle and a Split pill
+  function rowPanel(dash, box, double, split) {
+    if (!double) { addPanel(dash, box, el('div', { class: 'caption' }, 'Single')); return; }
+    const p = addPanel(dash, box, el('div', { class: 'caption double' }, 'Double'));
+    p.classList.add('row-double');
+    pill(dash, box.x + box.w / 2, box.y + box.h / 2, '‒  Split', 'split', 'Split into two rows', split, box.w);
+  }
+
+  // Join pills between two singles, drawn after the column's rows so the row below doesn't cover them
+  const addJoins = (dash, joins) => joins.forEach((j) => pill(dash, j.x, j.y, '+  Join', 'join', 'Join with the row below (a double)', j.onClick, j.w));
+
+  // A wing's rows that fit the screen; returns the ones that don't. Layout mode: each row Single / Double, a Join pill
+  // between two single rows, a Split pill on a double.
   function drawWing(dash, L, zone, key, wing, f, slotOpts, panels) {
     const side = L.Wings[key] || (L.Wings[key] = {});
     const hidden = [];
+    const joins = [];
     const blocks = wingBlocks(side);
     blocks.forEach((b, i) => {
       if (b.row + b.span - 1 > f.wingRows) { hidden.push({ zone, side, ...b }); return; }
       const box = wingRowBox(wing, f, b.row, b.span);
       addSlot(dash, { zone, kind: 'data', box, get: () => side[`Row${b.row}`], set: (v) => editWing(side, (s) => { s[`Row${b.row}`] = v; }), image: dataImage(b.span === 2 ? 86 : 38) }, slotOpts);
       if (!(panels && state.layoutMode)) return;
-      const panel = addPanel(dash, box, el('div', { class: 'caption' }, b.span === 2 ? 'Double' : 'Single'));
-      if (b.span === 2) {
-        panel.classList.add('wing-block'); panel.title = 'Split into two rows';
-        panel.addEventListener('click', () => change(() => editWing(side, (s) => { delete s[`Row${b.row}Double`]; })));
-      }
+      rowPanel(dash, box, b.span === 2, () => change(() => editWing(side, (s) => { delete s[`Row${b.row}Double`]; })));
       const next = blocks[i + 1];
       if (b.span === 1 && next && next.span === 1 && next.row <= f.wingRows) {
-        const cy = box.y + box.h + (f.wingRowStep - f.wingRowHeight) / 2;
-        dash.append(place(el('button', { type: 'button', class: 'wing-join', title: 'Join with the row below (a double)', onclick: () => change(() => editWing(side, (s) => { s[`Row${b.row}Double`] = true; })) }, '+'),
-          { x: box.x + box.w / 2 - 9, y: cy - 9, w: 18, h: 18 }));
+        joins.push({ x: box.x + box.w / 2, y: box.y + box.h + (f.wingRowStep - f.wingRowHeight) / 2, w: box.w, onClick: () => change(() => editWing(side, (s) => { s[`Row${b.row}Double`] = true; })) });
       }
     });
+    addJoins(dash, joins);
     return hidden;
   }
 
@@ -735,7 +751,7 @@
         const box = { x: wing.x, y: y + i * f.wingRowStep, w: wing.w, h: f.wingRowHeight };
         addSlot(dash, { zone: `${zone} (row ${h.row})`, kind: 'data', box, get: () => h.side[`Row${h.row}`], set: (v) => editWing(h.side, (s) => { s[`Row${h.row}`] = v; }), image: dataImage(38) }, slotOpts);
         if (panels && state.layoutMode && h.span === 2) {
-          dash.append(place(el('button', { type: 'button', class: 'wing-split', onclick: () => change(() => editWing(h.side, (s) => { delete s[`Row${h.row}Double`]; })) }, 'Split'), { x: box.x, y: box.y + box.h + 4, w: 40, h: 16 }));
+          pill(dash, box.x + box.w / 2, box.y + box.h + 13,'‒  Split', 'split', 'Split into two rows', () => change(() => editWing(h.side, (s) => { delete s[`Row${h.row}Double`]; })), box.w);
         }
         count++;
       });
@@ -802,10 +818,13 @@
     const mxl = f.showsBottom === false;
     const spans = mxl ? mxlSpans(opts[clamp(central.RowLayout, 0, opts.length - 1)].spans) : opts[clamp(central.RowLayout, 0, opts.length - 1)].spans;
     let y = top + C.rowsOffset * k;
+    const boxes = [];
     spans.forEach((span, i) => {
       const h = (C.rowHeight + C.rowPitch * (span - 1)) * k;
       const rows = central.CentralRowModules;
-      addSlot(dash, { zone: 'Central column', kind: 'data', box: { x: cx + C.rowInset * k, y, w: C.rowWidth * k, h }, get: () => rows[`Row${i + 1}`], set: (v) => { rows[`Row${i + 1}`] = v; }, image: dataImage(span === 1 ? 38 : 38 + 48 * (span - 1)) }, slotOpts);
+      const box = { x: cx + C.rowInset * k, y, w: C.rowWidth * k, h };
+      boxes.push(box);
+      addSlot(dash, { zone: 'Central column', kind: 'data', box, get: () => rows[`Row${i + 1}`], set: (v) => { rows[`Row${i + 1}`] = v; }, image: dataImage(span === 1 ? 38 : 38 + 48 * (span - 1)) }, slotOpts);
       y += C.rowPitch * span * k;
     });
 
@@ -814,16 +833,21 @@
         el('div', { style: { margin: 'auto 0', display: 'grid', gap: '10px' } },
           toggle('Show Sectors', sectors, (v) => change(() => { central.SectorBar = v; })),
           toggle('Show Inputs', inputs, (v) => change(() => { central.ThrottleBrakeToggle = v ? 1 : 0; }))));
-      const rowsTop = top + 188 * k;
-      const rowsH = k === 1 ? 238 : screenGeo().height - rowsTop - 10;
-      // MXL: its three layouts (1-1-1, 2-1, 1-2). A layout that already shows as the one picked is kept, so the other
-      // sizes keep their rows
-      const picks = mxl
-        ? MXL_CENTRAL_LAYOUTS.map((i) => { const shown = mxlSpans(opts[i].spans); const on = shown.join() === spans.join(); return pictogram(shown, true, on, () => { if (!on) change(() => { central.RowLayout = i; }); }); })
-        : opts.map((o, i) => pictogram(o.spans, true, central.RowLayout === i, () => change(() => { central.RowLayout = i; })));
-      addPanel(dash, { x: cx, y: rowsTop, w: W, h: rowsH },
-        el('div', { class: 'head' }, 'Rows'),
-        el('div', { class: 'picto-grid', style: mxl ? { gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: '1fr' } : null }, picks));
+      // The rows' Single / Double, Join and Split as on the wings; each edit picks the layout with the new spans (the
+      // MXL: among its three, by the rows it shows, so the other sizes keep theirs where they can)
+      const setSpans = (next) => {
+        const choices = mxl ? MXL_CENTRAL_LAYOUTS : opts.map((o, i) => i);
+        const pick = choices.find((i) => (mxl ? mxlSpans(opts[i].spans) : opts[i].spans).join() === next.join());
+        if (pick != null) change(() => { central.RowLayout = pick; });
+      };
+      const joins = [];
+      boxes.forEach((box, i) => {
+        rowPanel(dash, box, spans[i] === 2, () => setSpans([...spans.slice(0, i), ...Array(spans[i]).fill(1), ...spans.slice(i + 1)]));
+        if (spans[i] === 1 && spans[i + 1] === 1) {
+          joins.push({ x: box.x + box.w / 2, y: box.y + box.h + (C.rowPitch - C.rowHeight) * k / 2, w: box.w, onClick: () => setSpans([...spans.slice(0, i), 2, ...spans.slice(i + 2)]) });
+        }
+      });
+      addJoins(dash, joins);
     }
   }
 

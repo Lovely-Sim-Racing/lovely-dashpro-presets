@@ -186,11 +186,20 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 24
 .dash-fit { position: relative; width: 100%; aspect-ratio: 854 / 480; }
 .dash .tray-title { position: absolute; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
 .dash .tray-label { position: absolute; color: var(--muted); font-size: 12px; white-space: nowrap; }
-.dash .wing-join {
-  position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 0; padding: 0; background: var(--accent);
-  color: #fff; font-size: 14px; font-weight: 700; line-height: 18px; cursor: pointer; z-index: 2;
+/* Join / Split pills: the same size on screen at any dash scale (--inv, set with the dash's scale) */
+.dash .row-pill {
+  position: absolute; border-radius: 9px; border: 0; padding: 0; color: #fff; font-size: 11px; font-weight: 700;
+  line-height: 18px; white-space: nowrap; cursor: pointer; z-index: 4; transform: scale(min(var(--inv, 1), var(--cap, 1)));
 }
-.dash .wing-split { position: absolute; color: var(--accent); font-size: 12px; cursor: pointer; background: none; border: 0; padding: 0; }
+.dash .row-pill.join { background: var(--accent); }
+.dash .row-pill.split { background: #555; }
+.dash .row-pill:hover { opacity: 0.85; }
+/* A double: "Double" in its top half, a dashed line across its middle (the Split pill sits on it) */
+.panel.row-double {
+  padding: 0; background-image: linear-gradient(to right, #6a6a6a 4px, transparent 4px);
+  background-size: 7px 1.5px; background-repeat: repeat-x; background-position: 0 50%;
+}
+.panel .caption.double { color: #fff; margin: 0 auto; height: 50%; display: flex; align-items: center; }
 .dash {
   position: absolute; top: 0; left: 0; width: 854px; height: 480px; transform-origin: 0 0;
   background: var(--dash); border-radius: 4px; overflow: hidden;
