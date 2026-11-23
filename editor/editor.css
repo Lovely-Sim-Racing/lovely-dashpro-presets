@@ -157,7 +157,7 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 24
 .icon-link:disabled { color: var(--dim); opacity: .5; cursor: default; }
 
 /* ---------------------------------------------------------------- the dash */
-.toolbars { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; align-items: center; margin-bottom: 12px; }
+.toolbars { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; align-items: center; margin-bottom: 22px; }
 .toolbars .group { display: flex; gap: 6px; align-items: center; }
 .toolbars .segmented { flex-wrap: nowrap; }
 .toolbars .label { margin-right: 4px; }
