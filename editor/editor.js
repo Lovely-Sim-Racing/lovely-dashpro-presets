@@ -354,10 +354,21 @@
   // A slot: { zone, kind, box, get(), set(v), image(name) -> path, vertical }. opts: inert (dimmed, no clicks), locked
   let slots = [];
 
+  // Module names by the sizes that show the slot (drawn only on the sizes that have them), as the plugin: white on
+  // every size, Lovely Blue the wings (XL / MXL / UXL), purple the UXL's outer columns
+  const sizeClass = (zone) => zone && zone.startsWith('Outer') ? ' size-outer' : (zone && zone.includes(' wing') ? ' size-wing' : '');
+
+  // The legend under the dash, on the sizes with wings
+  function sizeLegend(parent, f) {
+    if (!f.leftWing) return;
+    const item = (cls, text) => el('span', { class: 'size-key' }, el('i', { class: cls }), text);
+    parent.append(el('div', { class: 'size-legend' }, item('all', 'Every screen size'), item('wing', 'XL, MXL and UXL'), f.outerLeftModules ? item('outer', 'UXL only') : null));
+  }
+
   function addSlot(dash, slot, opts = {}) {
     const value = slot.get();
     const blank = isBlank(value);
-    const e = place(el('div', { class: 'slot' + (blank ? ' blank' : ''), title: slot.zone }), slot.box);
+    const e = place(el('div', { class: 'slot' + (blank ? ' blank' : '') + sizeClass(slot.zone), title: slot.zone }), slot.box);
     if (state.preview) {
       const path = blank ? null : slot.image(value);
       if (path) e.append(el('img', { src: img(path), alt: value, draggable: 'false' }));
@@ -552,7 +563,9 @@
         image: (n) => sized('fullScreen')[n],
       }, slotOpts);
       if (opts.panels && state.layoutMode) addPanel(dash, f.fullScreen, el('div', { class: 'caption' }, 'Full Screen has no layout options. Switch to Modules to pick the page.'));
-      // The wings stay either side of a Full Screen page; their rows off screen go to the tray (no bottom modules here)
+      // The wings (and the UXL's outer columns) stay either side of a Full Screen page; wing rows off screen go to the
+      // tray (no bottom modules here)
+      drawOuter(dash, L, f, slotOpts, opts.panels);
       const hiddenRows = drawWings(dash, L, f, slotOpts, opts.panels);
       if (f.showsBottom === false && opts.tray) drawTray(dash, L, f, hiddenRows, slotOpts, opts.panels, false);
       return;
@@ -585,6 +598,7 @@
     f.dataRow.forEach((box, i) => addSlot(dash, { zone: 'Data row', kind: 'data', box, get: () => data[`Column${i + 1}`], set: (v) => { data[`Column${i + 1}`] = v; }, image: dataImage(38) }, slotOpts));
 
     // Wings: rows that don't fit the screen go to the tray, with the bottom modules
+    drawOuter(dash, L, f, slotOpts, opts.panels);
     const hidden = drawWings(dash, L, f, slotOpts, opts.panels);
 
     if (f.showsBottom === false) {
@@ -593,6 +607,44 @@
     }
 
     drawBottom(dash, L, f.bottomLeft, f.bottomRight, slotOpts, opts.panels);
+  }
+
+  // UXL's outer columns (the Outer sections), as the plugin: Module Pro grids (modules only, no MFM page; a saved MFM
+  // size shows as 3x3, as the dash does), Module Data 1-2 under the outer left and 3-4 under the outer right, a bottom
+  // row under each. Nothing on the other sizes
+  function drawOuter(dash, L, f, slotOpts, panels) {
+    if (!f.outerLeftModules || !L.OuterMultifunctionModules) return;
+    const M = L.OuterMultifunctionModules;
+    for (const [zone, side, box] of [['Outer left modules', M.LeftModules, f.outerLeftModules], ['Outer right modules', M.RightModules, f.outerRightModules]]) {
+      if (!side) continue;
+      const medium = side.Size === 1;
+      const rows = S.geometry.rows[medium ? 'medium' : 'small'];
+      for (let r = 0; r < (medium ? 2 : 3); r++) {
+        const row = side[`Row${r + 1}Modules`];
+        if (!row) continue;
+        for (const c of rowCells(medium, side[`Row${r + 1}Layout`], box.x, box.y + r * rows.rowStep * f.modulesScale, f.modulesScale)) {
+          addSlot(dash, { zone, kind: 'module', box: c.box, get: () => row[`Column${c.column}`], set: (v) => { row[`Column${c.column}`] = v; }, image: moduleImage(c.size) }, slotOpts);
+        }
+      }
+      if (panels && state.layoutMode) mfmPanel(dash, zone, side, box, true);
+    }
+
+    const data = L.OuterModuleData;
+    if (data && f.outerDataRow) f.outerDataRow.forEach((box, i) => addSlot(dash, { zone: 'Outer data row', kind: 'data', box, get: () => data[`Column${i + 1}`], set: (v) => { data[`Column${i + 1}`] = v; }, image: dataImage(38) }, slotOpts));
+
+    const B = L.OuterBottomModules;
+    if (!B || !f.outerBottomLeft) return;
+    for (const [zone, side, box] of [['Outer bottom left', B.LeftModules, f.outerBottomLeft], ['Outer bottom right', B.RightModules, f.outerBottomRight]]) {
+      const row = side && side.Row1Modules;
+      if (row) {
+        for (const c of rowCells(false, side.Layout, box.x, box.y, 1)) {
+          addSlot(dash, { zone, kind: 'module', box: c.box, get: () => row[`Column${c.column}`], set: (v) => { row[`Column${c.column}`] = v; }, image: moduleImage(c.size) }, slotOpts);
+        }
+      }
+      if (side && panels && state.layoutMode) {
+        addPanel(dash, box, el('div', { class: 'head' }, zone), pictoRow(S.options.rowLayouts.map((o) => o.spans), side.Layout, (i) => change(() => { side.Layout = i; })));
+      }
+    }
   }
 
   // Wings (XL / MXL / UXL), on modular and Full Screen pages: returns the rows that don't fit the screen (the MXL's 8-9)
@@ -780,13 +832,14 @@
     return shown;
   }
 
-  function mfmPanel(dash, zone, side, box) {
-    const head = el('div', { class: 'head' }, zone, segmented(['3×3', '2×2', 'MFM'], side.Size, (i) => change(() => {
+  // outer: a UXL outer column, 3x3 / 2x2 only (a saved MFM size shows as 3x3)
+  function mfmPanel(dash, zone, side, box, outer = false) {
+    const head = el('div', { class: 'head' }, zone, segmented(outer ? ['3×3', '2×2'] : ['3×3', '2×2', 'MFM'], outer && side.Size === 2 ? 0 : side.Size, (i) => change(() => {
       side.Size = i;
       // 2x2 rows only have two layouts: keep the saved values in range for the dash
       if (i === 1) { side.Row1Layout = Math.min(side.Row1Layout, 1); side.Row2Layout = Math.min(side.Row2Layout, 1); }
     }), true));
-    if (side.Size === 2) { addPanel(dash, box, head, el('div', { class: 'caption' }, 'Multi Function Module (MFM). Its pages are set in the plugin\'s Modules tab.')); return; }
+    if (side.Size === 2 && !outer) { addPanel(dash, box, head, el('div', { class: 'caption' }, 'Multi Function Module (MFM). Its pages are set in the plugin\'s Modules tab.')); return; }
     const medium = side.Size === 1;
     const opts = (medium ? S.options.rowLayoutsMedium : S.options.rowLayouts).map((o) => o.spans);
     const rows = el('div', { style: { display: 'grid', gridTemplateRows: `repeat(${medium ? 2 : 3}, 1fr)`, gap: '6px', flex: '1' } });
@@ -865,6 +918,7 @@
     const tray = hasTray(L);
     const dash = dashCanvas(main, null, tray);
     drawPage(dash, L, { panels: true, tray });
+    sizeLegend(main, frameFor(L.SidebarTopbar.BarMode));
     main.append(el('p', { class: 'sub', style: { color: 'var(--muted)', marginTop: '10px' } },
       state.layoutMode ? 'Pick each zone\'s size and row layouts.' : 'Click a slot to pick its module. Drag a module onto another slot to swap them.'));
   }

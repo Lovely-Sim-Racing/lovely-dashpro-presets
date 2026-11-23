@@ -1,6 +1,6 @@
 {
   "scale": 2,
-  "version": "2026-11-20.2259",
+  "version": "2026-11-23.1933",
   "topbar": {
     "Delta": "topbar/delta.png",
     "Track Gaps": "topbar/track-gaps.png",
@@ -779,6 +779,144 @@
     }
   },
   "screens": {
+    "XL": {
+      "topbar": {
+        "Delta": "screens/xl/topbar/delta.png",
+        "Track Gaps": "screens/xl/topbar/track-gaps.png",
+        "Class Gaps": "screens/xl/topbar/class-gaps.png",
+        "Sector Bar": "screens/xl/topbar/sector-bar.png",
+        "Virtual RPM": "screens/xl/topbar/virtual-rpm.png",
+        "Virtual RPM - ATSR": "screens/xl/topbar/virtual-rpm-atsr.png",
+        "Rev Bar": "screens/xl/topbar/rev-bar.png",
+        "Inputs": "screens/xl/topbar/inputs.png",
+        "Spotter": "screens/xl/topbar/spotter.png",
+        "Fuel": "screens/xl/topbar/fuel.png",
+        "Virtual Energy": "screens/xl/topbar/virtual-energy.png",
+        "Fuel / VE": "screens/xl/topbar/fuel-ve.png",
+        "Linear Map": "screens/xl/topbar/linear-map.png",
+        "SoC": "screens/xl/topbar/soc.png",
+        "Utility Bar": "screens/xl/topbar/utility-bar.png",
+        "Next Race": "screens/xl/topbar/next-race.png"
+      },
+      "sidebar": {
+        "Delta": {
+          "left": "screens/xl/sidebar/delta-left.png",
+          "right": "screens/xl/sidebar/delta-right.png"
+        },
+        "Virtual RPM": {
+          "left": "screens/xl/sidebar/virtual-rpm-left.png",
+          "right": "screens/xl/sidebar/virtual-rpm-right.png"
+        },
+        "Virtual RPM - ATSR": {
+          "left": "screens/xl/sidebar/virtual-rpm-atsr-left.png",
+          "right": "screens/xl/sidebar/virtual-rpm-atsr-right.png"
+        },
+        "Inputs": {
+          "left": "screens/xl/sidebar/inputs-left.png",
+          "right": "screens/xl/sidebar/inputs-right.png"
+        },
+        "Spotter": {
+          "left": "screens/xl/sidebar/spotter-left.png",
+          "right": "screens/xl/sidebar/spotter-right.png"
+        },
+        "Fuel": {
+          "left": "screens/xl/sidebar/fuel-left.png",
+          "right": "screens/xl/sidebar/fuel-right.png"
+        },
+        "Virtual Energy": {
+          "left": "screens/xl/sidebar/virtual-energy-left.png",
+          "right": "screens/xl/sidebar/virtual-energy-right.png"
+        },
+        "Fuel / VE": {
+          "left": "screens/xl/sidebar/fuel-ve-left.png",
+          "right": "screens/xl/sidebar/fuel-ve-right.png"
+        },
+        "Linear Map": {
+          "left": "screens/xl/sidebar/linear-map-left.png",
+          "right": "screens/xl/sidebar/linear-map-right.png"
+        },
+        "SoC": {
+          "left": "screens/xl/sidebar/soc-left.png",
+          "right": "screens/xl/sidebar/soc-right.png"
+        },
+        "Throttle": {
+          "left": "screens/xl/sidebar/throttle-left.png",
+          "right": "screens/xl/sidebar/throttle-right.png"
+        },
+        "Brake": {
+          "left": "screens/xl/sidebar/brake-left.png",
+          "right": "screens/xl/sidebar/brake-right.png"
+        }
+      },
+      "fullScreen": {
+        "Relative": "screens/xl/fullscreen/relative.png",
+        "Standings": "screens/xl/fullscreen/standings.png",
+        "Track Opponents": "screens/xl/fullscreen/track-opponents.png",
+        "Class Opponents": "screens/xl/fullscreen/class-opponents.png",
+        "Map Animated": "screens/xl/fullscreen/map-animated.png",
+        "Map Static": "screens/xl/fullscreen/map-static.png",
+        "Radar": "screens/xl/fullscreen/radar.png",
+        "Telemetry": "screens/xl/fullscreen/telemetry.png",
+        "Lap History": "screens/xl/fullscreen/lap-history.png",
+        "Race Flags": "screens/xl/fullscreen/race-flags.png",
+        "Tire Info": "screens/xl/fullscreen/tire-info.png",
+        "Damage": "screens/xl/fullscreen/damage.png"
+      },
+      "lapReview": {
+        "Normal": {
+          "fullScreen": {
+            "Lap Time": "screens/xl/lapreview/normal/fullscreen/lap-time.png",
+            "Lap Delta": "screens/xl/lapreview/normal/fullscreen/lap-delta.png",
+            "Sectors": "screens/xl/lapreview/normal/fullscreen/sectors.png",
+            "Sector Deltas": "screens/xl/lapreview/normal/fullscreen/sector-deltas.png",
+            "Position": "screens/xl/lapreview/normal/fullscreen/position.png",
+            "Gaps": "screens/xl/lapreview/normal/fullscreen/gaps.png",
+            "Fuel Used": "screens/xl/lapreview/normal/fullscreen/fuel-used.png",
+            "Fuel Left": "screens/xl/lapreview/normal/fullscreen/fuel-left.png",
+            "VE Used": "screens/xl/lapreview/normal/fullscreen/ve-used.png",
+            "VE Left": "screens/xl/lapreview/normal/fullscreen/ve-left.png",
+            "Fuel / VE Used": "screens/xl/lapreview/normal/fullscreen/fuel-ve-used.png",
+            "Tire Wear": "screens/xl/lapreview/normal/fullscreen/tire-wear.png",
+            "Lap Validity": "screens/xl/lapreview/normal/fullscreen/lap-validity.png",
+            "Top Speed": "screens/xl/lapreview/normal/fullscreen/top-speed.png"
+          },
+          "band": {
+            "0": "screens/xl/lapreview/normal/strip-band-0.png",
+            "1": "screens/xl/lapreview/normal/strip-band-1.png",
+            "2": "screens/xl/lapreview/normal/strip-band-2.png",
+            "3": "screens/xl/lapreview/normal/strip-band-3.png"
+          },
+          "panelSectors": "screens/xl/lapreview/normal/fullscreen-sectors.png",
+          "panelModules": "screens/xl/lapreview/normal/fullscreen-modules.png"
+        },
+        "Inverted": {
+          "fullScreen": {
+            "Lap Time": "screens/xl/lapreview/inverted/fullscreen/lap-time.png",
+            "Lap Delta": "screens/xl/lapreview/inverted/fullscreen/lap-delta.png",
+            "Sectors": "screens/xl/lapreview/inverted/fullscreen/sectors.png",
+            "Sector Deltas": "screens/xl/lapreview/inverted/fullscreen/sector-deltas.png",
+            "Position": "screens/xl/lapreview/inverted/fullscreen/position.png",
+            "Gaps": "screens/xl/lapreview/inverted/fullscreen/gaps.png",
+            "Fuel Used": "screens/xl/lapreview/inverted/fullscreen/fuel-used.png",
+            "Fuel Left": "screens/xl/lapreview/inverted/fullscreen/fuel-left.png",
+            "VE Used": "screens/xl/lapreview/inverted/fullscreen/ve-used.png",
+            "VE Left": "screens/xl/lapreview/inverted/fullscreen/ve-left.png",
+            "Fuel / VE Used": "screens/xl/lapreview/inverted/fullscreen/fuel-ve-used.png",
+            "Tire Wear": "screens/xl/lapreview/inverted/fullscreen/tire-wear.png",
+            "Lap Validity": "screens/xl/lapreview/inverted/fullscreen/lap-validity.png",
+            "Top Speed": "screens/xl/lapreview/inverted/fullscreen/top-speed.png"
+          },
+          "band": {
+            "0": "screens/xl/lapreview/inverted/strip-band-0.png",
+            "1": "screens/xl/lapreview/inverted/strip-band-1.png",
+            "2": "screens/xl/lapreview/inverted/strip-band-2.png",
+            "3": "screens/xl/lapreview/inverted/strip-band-3.png"
+          },
+          "panelSectors": "screens/xl/lapreview/inverted/fullscreen-sectors.png",
+          "panelModules": "screens/xl/lapreview/inverted/fullscreen-modules.png"
+        }
+      }
+    },
     "MXL": {
       "topbar": {
         "Delta": "screens/mxl/topbar/delta.png",
@@ -914,6 +1052,144 @@
           },
           "panelSectors": "screens/mxl/lapreview/inverted/fullscreen-sectors.png",
           "panelModules": "screens/mxl/lapreview/inverted/fullscreen-modules.png"
+        }
+      }
+    },
+    "UXL": {
+      "topbar": {
+        "Delta": "screens/uxl/topbar/delta.png",
+        "Track Gaps": "screens/uxl/topbar/track-gaps.png",
+        "Class Gaps": "screens/uxl/topbar/class-gaps.png",
+        "Sector Bar": "screens/uxl/topbar/sector-bar.png",
+        "Virtual RPM": "screens/uxl/topbar/virtual-rpm.png",
+        "Virtual RPM - ATSR": "screens/uxl/topbar/virtual-rpm-atsr.png",
+        "Rev Bar": "screens/uxl/topbar/rev-bar.png",
+        "Inputs": "screens/uxl/topbar/inputs.png",
+        "Spotter": "screens/uxl/topbar/spotter.png",
+        "Fuel": "screens/uxl/topbar/fuel.png",
+        "Virtual Energy": "screens/uxl/topbar/virtual-energy.png",
+        "Fuel / VE": "screens/uxl/topbar/fuel-ve.png",
+        "Linear Map": "screens/uxl/topbar/linear-map.png",
+        "SoC": "screens/uxl/topbar/soc.png",
+        "Utility Bar": "screens/uxl/topbar/utility-bar.png",
+        "Next Race": "screens/uxl/topbar/next-race.png"
+      },
+      "sidebar": {
+        "Delta": {
+          "left": "screens/uxl/sidebar/delta-left.png",
+          "right": "screens/uxl/sidebar/delta-right.png"
+        },
+        "Virtual RPM": {
+          "left": "screens/uxl/sidebar/virtual-rpm-left.png",
+          "right": "screens/uxl/sidebar/virtual-rpm-right.png"
+        },
+        "Virtual RPM - ATSR": {
+          "left": "screens/uxl/sidebar/virtual-rpm-atsr-left.png",
+          "right": "screens/uxl/sidebar/virtual-rpm-atsr-right.png"
+        },
+        "Inputs": {
+          "left": "screens/uxl/sidebar/inputs-left.png",
+          "right": "screens/uxl/sidebar/inputs-right.png"
+        },
+        "Spotter": {
+          "left": "screens/uxl/sidebar/spotter-left.png",
+          "right": "screens/uxl/sidebar/spotter-right.png"
+        },
+        "Fuel": {
+          "left": "screens/uxl/sidebar/fuel-left.png",
+          "right": "screens/uxl/sidebar/fuel-right.png"
+        },
+        "Virtual Energy": {
+          "left": "screens/uxl/sidebar/virtual-energy-left.png",
+          "right": "screens/uxl/sidebar/virtual-energy-right.png"
+        },
+        "Fuel / VE": {
+          "left": "screens/uxl/sidebar/fuel-ve-left.png",
+          "right": "screens/uxl/sidebar/fuel-ve-right.png"
+        },
+        "Linear Map": {
+          "left": "screens/uxl/sidebar/linear-map-left.png",
+          "right": "screens/uxl/sidebar/linear-map-right.png"
+        },
+        "SoC": {
+          "left": "screens/uxl/sidebar/soc-left.png",
+          "right": "screens/uxl/sidebar/soc-right.png"
+        },
+        "Throttle": {
+          "left": "screens/uxl/sidebar/throttle-left.png",
+          "right": "screens/uxl/sidebar/throttle-right.png"
+        },
+        "Brake": {
+          "left": "screens/uxl/sidebar/brake-left.png",
+          "right": "screens/uxl/sidebar/brake-right.png"
+        }
+      },
+      "fullScreen": {
+        "Relative": "screens/uxl/fullscreen/relative.png",
+        "Standings": "screens/uxl/fullscreen/standings.png",
+        "Track Opponents": "screens/uxl/fullscreen/track-opponents.png",
+        "Class Opponents": "screens/uxl/fullscreen/class-opponents.png",
+        "Map Animated": "screens/uxl/fullscreen/map-animated.png",
+        "Map Static": "screens/uxl/fullscreen/map-static.png",
+        "Radar": "screens/uxl/fullscreen/radar.png",
+        "Telemetry": "screens/uxl/fullscreen/telemetry.png",
+        "Lap History": "screens/uxl/fullscreen/lap-history.png",
+        "Race Flags": "screens/uxl/fullscreen/race-flags.png",
+        "Tire Info": "screens/uxl/fullscreen/tire-info.png",
+        "Damage": "screens/uxl/fullscreen/damage.png"
+      },
+      "lapReview": {
+        "Normal": {
+          "fullScreen": {
+            "Lap Time": "screens/uxl/lapreview/normal/fullscreen/lap-time.png",
+            "Lap Delta": "screens/uxl/lapreview/normal/fullscreen/lap-delta.png",
+            "Sectors": "screens/uxl/lapreview/normal/fullscreen/sectors.png",
+            "Sector Deltas": "screens/uxl/lapreview/normal/fullscreen/sector-deltas.png",
+            "Position": "screens/uxl/lapreview/normal/fullscreen/position.png",
+            "Gaps": "screens/uxl/lapreview/normal/fullscreen/gaps.png",
+            "Fuel Used": "screens/uxl/lapreview/normal/fullscreen/fuel-used.png",
+            "Fuel Left": "screens/uxl/lapreview/normal/fullscreen/fuel-left.png",
+            "VE Used": "screens/uxl/lapreview/normal/fullscreen/ve-used.png",
+            "VE Left": "screens/uxl/lapreview/normal/fullscreen/ve-left.png",
+            "Fuel / VE Used": "screens/uxl/lapreview/normal/fullscreen/fuel-ve-used.png",
+            "Tire Wear": "screens/uxl/lapreview/normal/fullscreen/tire-wear.png",
+            "Lap Validity": "screens/uxl/lapreview/normal/fullscreen/lap-validity.png",
+            "Top Speed": "screens/uxl/lapreview/normal/fullscreen/top-speed.png"
+          },
+          "band": {
+            "0": "screens/uxl/lapreview/normal/strip-band-0.png",
+            "1": "screens/uxl/lapreview/normal/strip-band-1.png",
+            "2": "screens/uxl/lapreview/normal/strip-band-2.png",
+            "3": "screens/uxl/lapreview/normal/strip-band-3.png"
+          },
+          "panelSectors": "screens/uxl/lapreview/normal/fullscreen-sectors.png",
+          "panelModules": "screens/uxl/lapreview/normal/fullscreen-modules.png"
+        },
+        "Inverted": {
+          "fullScreen": {
+            "Lap Time": "screens/uxl/lapreview/inverted/fullscreen/lap-time.png",
+            "Lap Delta": "screens/uxl/lapreview/inverted/fullscreen/lap-delta.png",
+            "Sectors": "screens/uxl/lapreview/inverted/fullscreen/sectors.png",
+            "Sector Deltas": "screens/uxl/lapreview/inverted/fullscreen/sector-deltas.png",
+            "Position": "screens/uxl/lapreview/inverted/fullscreen/position.png",
+            "Gaps": "screens/uxl/lapreview/inverted/fullscreen/gaps.png",
+            "Fuel Used": "screens/uxl/lapreview/inverted/fullscreen/fuel-used.png",
+            "Fuel Left": "screens/uxl/lapreview/inverted/fullscreen/fuel-left.png",
+            "VE Used": "screens/uxl/lapreview/inverted/fullscreen/ve-used.png",
+            "VE Left": "screens/uxl/lapreview/inverted/fullscreen/ve-left.png",
+            "Fuel / VE Used": "screens/uxl/lapreview/inverted/fullscreen/fuel-ve-used.png",
+            "Tire Wear": "screens/uxl/lapreview/inverted/fullscreen/tire-wear.png",
+            "Lap Validity": "screens/uxl/lapreview/inverted/fullscreen/lap-validity.png",
+            "Top Speed": "screens/uxl/lapreview/inverted/fullscreen/top-speed.png"
+          },
+          "band": {
+            "0": "screens/uxl/lapreview/inverted/strip-band-0.png",
+            "1": "screens/uxl/lapreview/inverted/strip-band-1.png",
+            "2": "screens/uxl/lapreview/inverted/strip-band-2.png",
+            "3": "screens/uxl/lapreview/inverted/strip-band-3.png"
+          },
+          "panelSectors": "screens/uxl/lapreview/inverted/fullscreen-sectors.png",
+          "panelModules": "screens/uxl/lapreview/inverted/fullscreen-modules.png"
         }
       }
     }
