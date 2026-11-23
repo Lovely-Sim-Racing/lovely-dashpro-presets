@@ -1,6 +1,6 @@
 {
   "scale": 2,
-  "version": "2026-11-23.2205",
+  "version": "2026-11-24.0017",
   "topbar": {
     "Delta": "topbar/delta.png",
     "Track Gaps": "topbar/track-gaps.png",
@@ -539,7 +539,9 @@
       "Lift & Coast": "data/140x38/lift-and-coast.png",
       "Functions": "data/140x38/functions.png",
       "Race Controls": "data/140x38/race-controls.png",
-      "Weather": "data/140x38/weather.png"
+      "Weather": "data/140x38/weather.png",
+      "Left Dial": "data/140x38/left-dial.png",
+      "Right Dial": "data/140x38/right-dial.png"
     },
     "140x86": {
       "Delta": "data/140x86/delta.png",
@@ -598,7 +600,9 @@
       "Lift & Coast": "data/140x86/lift-and-coast.png",
       "Functions": "data/140x86/functions.png",
       "Race Controls": "data/140x86/race-controls.png",
-      "Weather": "data/140x86/weather.png"
+      "Weather": "data/140x86/weather.png",
+      "Left Dial": "data/140x86/left-dial.png",
+      "Right Dial": "data/140x86/right-dial.png"
     }
   },
   "fullScreen": {

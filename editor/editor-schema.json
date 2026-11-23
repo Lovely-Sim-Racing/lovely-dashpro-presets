@@ -179,6 +179,8 @@
       "Functions",
       "Race Controls",
       "Weather",
+      "Left Dial",
+      "Right Dial",
       "Blank"
     ],
     "fullScreen": [
@@ -344,7 +346,9 @@
           "Tire Front Right AVG",
           "Tire Rear Left AVG",
           "Tire Rear Right AVG",
-          "Functions"
+          "Functions",
+          "Left Dial",
+          "Right Dial"
         ]
       },
       {
