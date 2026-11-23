@@ -359,7 +359,7 @@
   let slots = [];
 
   // Module names by the sizes that show the slot (drawn only on the sizes that have them), as the plugin: white on
-  // every size, Lovely Blue the wings (XL / MXL / UXL), purple the UXL's outer columns
+  // every size, orange the wings (XL / MXL / UXL), purple the UXL's outer columns
   const sizeClass = (zone) => zone && zone.startsWith('Outer') ? ' size-outer' : (zone && zone.includes(' wing') ? ' size-wing' : '');
 
   // The legend under the dash, on the sizes with wings
