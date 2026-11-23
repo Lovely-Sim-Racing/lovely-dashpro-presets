@@ -325,7 +325,8 @@
     return el('div', { class: 'section-title' }, text, right ? el('div', { class: 'right' }, right) : null);
   }
 
-  // The dash: the screen size's canvas (854x480 Standard, 1280x400 MXL) scaled to the width available. tray: the
+  // The dash: the screen size's canvas (854x480 Standard, 1280x400 MXL) scaled to the width available: at least the
+  // page's, spilling past it either side up to its real size (CSS .dash-frame, as the plugin). tray: the
   // slots this size doesn't show get their own box under it, at the same scale (dash.tray)
   function dashCanvas(parent, extraClass, tray) {
     const g = screenGeo();
@@ -333,7 +334,9 @@
       const fit = el('div', { class: 'dash-fit', style: { aspectRatio: `${g.width} / ${h}` } });
       const c = el('div', { class: 'dash ' + (state.preview ? 'preview' : 'boxes') + (extraClass ? ' ' + extraClass : ''), style: { width: g.width + 'px', height: h + 'px' } });
       fit.append(c);
-      parent.append(el('div', { class: 'dash-frame' + (cls ? ' ' + cls : '') }, fit));
+      const frame = el('div', { class: 'dash-frame' + (cls ? ' ' + cls : '') }, fit);
+      frame.style.setProperty('--dash-w', (g.width + 20) + 'px');   // its real size, frame included (the CSS caps it)
+      parent.append(frame);
       const resize = () => { c.style.transform = `scale(${fit.clientWidth / g.width})`; };
       new ResizeObserver(resize).observe(fit);
       requestAnimationFrame(resize);
@@ -343,6 +346,7 @@
     if (tray) {
       // Closed by default: a handle (drawTray sets its text) opens it; remembered in the browser
       dash.trayHandle = el('button', { type: 'button', class: 'tray-handle' + (state.trayOpen ? ' open' : ''), 'aria-expanded': String(state.trayOpen), onclick: () => { state.trayOpen = !state.trayOpen; save(); render(); } });
+      dash.trayHandle.style.setProperty('--dash-w', (g.width + 20) + 'px');
       parent.append(dash.trayHandle);
       dash.tray = canvas(TRAY_HEIGHT, 'tray-frame');
       if (!state.trayOpen) dash.tray.closest('.dash-frame').hidden = true;
