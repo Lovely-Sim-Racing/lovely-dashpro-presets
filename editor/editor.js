@@ -203,6 +203,8 @@
         const z = (L.MultifunctionModules || {})[side] || {};
         for (const r of ['Row1Modules', 'Row2Modules', 'Row3Modules']) for (const c of ['Column1', 'Column2', 'Column3']) offer(M.module, (z[r] || {})[c], 'the module rows', n);
         if (z.MFMPinned && M.mfmPages && !M.mfmPages.includes(z.MFMPage)) warnings.push(`${n}: pinned MFM page "${z.MFMPage}" doesn't exist (the dash follows the Modules tab).`);
+        const o = (L.OuterMultifunctionModules || {})[side] || {};
+        if (o.Size === 2 && M.mfmPages && !M.mfmPages.includes(o.MFMPage)) warnings.push(`${n}: outer MFM page "${o.MFMPage}" doesn't exist (the column is empty).`);
         const b = ((L.BottomModules || {})[side] || {}).Row1Modules || {};
         for (const c of ['Column1', 'Column2', 'Column3']) offer(M.module, b[c], 'the bottom rows', n);
       }
@@ -619,14 +621,22 @@
     drawBottom(dash, L, f.bottomLeft, f.bottomRight, slotOpts, opts.panels);
   }
 
-  // UXL's outer columns (the Outer sections), as the plugin: Module Pro grids (modules only, no MFM page; a saved MFM
-  // size shows as 3x3, as the dash does), Module Data 1-2 under the outer left and 3-4 under the outer right, a bottom
-  // row under each. Nothing on the other sizes
+  // UXL's outer columns (the Outer sections), as the plugin: Module Pro grids or an MFM that's always a pinned page
+  // (it can't follow the Modules tab; empty in a sim without the page), Module Data 1-2 under the outer left and 3-4
+  // under the outer right, a bottom row under each. Nothing on the other sizes
   function drawOuter(dash, L, f, slotOpts, panels) {
     if (!f.outerLeftModules || !L.OuterMultifunctionModules) return;
     const M = L.OuterMultifunctionModules;
-    for (const [zone, side, box] of [['Outer left modules', M.LeftModules, f.outerLeftModules], ['Outer right modules', M.RightModules, f.outerRightModules]]) {
+    const staticOpacity = slotOpts.dim != null ? slotOpts.dim : (state.layoutMode && panels ? (state.preview ? 0.2 : 0.15) : null);
+    for (const [zone, side, box, which] of [['Outer left modules', M.LeftModules, f.outerLeftModules, 'left'], ['Outer right modules', M.RightModules, f.outerRightModules, 'right']]) {
       if (!side) continue;
+      if (side.Size === 2) {
+        if (state.preview) addStatic(dash, box, null, { image: mfmImage(side, which), opacity: staticOpacity, radius: 0, background: 'transparent' });
+        else if (slotOpts.inert) addStatic(dash, box, 'Multi Function Module (MFM)\n' + (side.MFMPage || 'Pinned page'), { opacity: staticOpacity, font: 14 }).style.whiteSpace = 'pre-line';
+        else mfmPin(dash, side, box, 'outer-' + which, true);
+        if (panels && state.layoutMode) mfmPanel(dash, zone, side, box, true);
+        continue;
+      }
       const medium = side.Size === 1;
       const rows = S.geometry.rows[medium ? 'medium' : 'small'];
       for (let r = 0; r < (medium ? 2 : 3); r++) {
@@ -865,14 +875,15 @@
     return shown;
   }
 
-  // outer: a UXL outer column, 3x3 / 2x2 only (a saved MFM size shows as 3x3)
+  // outer: a UXL outer column, whose MFM is always a pinned page
   function mfmPanel(dash, zone, side, box, outer = false) {
-    const head = el('div', { class: 'head' }, zone, segmented(outer ? ['3×3', '2×2'] : ['3×3', '2×2', 'MFM'], outer && side.Size === 2 ? 0 : side.Size, (i) => change(() => {
+    const head = el('div', { class: 'head' }, zone, segmented(['3×3', '2×2', 'MFM'], side.Size, (i) => change(() => {
       side.Size = i;
       // 2x2 rows only have two layouts: keep the saved values in range for the dash
       if (i === 1) { side.Row1Layout = Math.min(side.Row1Layout, 1); side.Row2Layout = Math.min(side.Row2Layout, 1); }
+      if (i === 2 && outer) pinOuter(side);
     }), true));
-    if (side.Size === 2 && !outer) { addPanel(dash, box, head, el('div', { class: 'caption' }, 'Multi Function Module (MFM). Its pages are set in the plugin\'s Modules tab.')); return; }
+    if (side.Size === 2) { addPanel(dash, box, head, el('div', { class: 'caption' }, outer ? 'Multi Function Module (MFM). A pinned page, set in Modules.' : 'Multi Function Module (MFM). Its pages are set in the plugin\'s Modules tab.')); return; }
     const medium = side.Size === 1;
     const opts = (medium ? S.options.rowLayoutsMedium : S.options.rowLayouts).map((o) => o.spans);
     const rows = el('div', { style: { display: 'grid', gridTemplateRows: `repeat(${medium ? 2 : 3}, 1fr)`, gap: '6px', flex: '1' } });
@@ -885,7 +896,17 @@
   // An MFM grid: follow the Modules tab (the game's default MFM page, paged with the MFM buttons), or pin one MFM page
   // (MFMPinned / MFMPage, as the plugin saves them). The page list only shows when pinned. MFMPinned is left out
   // while false and MFMPage is kept when going back to Follow, like the plugin, so exports stay byte-identical.
-  function mfmPin(dash, side, box, which) {
+  // Pins a grid in the plugin's key order (MFMPinned, then MFMPage); the first pin starts on the first page
+  function pinOuter(side) {
+    const pages = S.modules.mfmPages || [];
+    const page = pages.includes(side.MFMPage) ? side.MFMPage : pages[0];
+    delete side.MFMPage;
+    side.MFMPinned = true;
+    side.MFMPage = page;
+  }
+
+  // outer: a UXL outer column, always pinned: the page list only, no Follow / Pin choice
+  function mfmPin(dash, side, box, which, outer = false) {
     const pages = S.modules.mfmPages || [];
     const everySim = S.modules.mfmPagesEverySim || pages;
     const radio = (label, checked, onPick) => {
@@ -893,23 +914,19 @@
       input.checked = checked;
       return el('label', { class: 'radio' }, input, label);
     };
-    const kids = [
-      el('div', { class: 'mfm-title' }, 'Multi Function Module (MFM)'),
-      radio('Follow the Modules tab', !side.MFMPinned, () => change(() => { delete side.MFMPinned; })),
-      radio('Pin a page', !!side.MFMPinned, () => change(() => {
-        // In the plugin's key order (MFMPinned, then MFMPage); the first pin starts on the first page
-        const page = pages.includes(side.MFMPage) ? side.MFMPage : pages[0];
-        delete side.MFMPage;
-        side.MFMPinned = true;
-        side.MFMPage = page;
-      })),
-    ];
-    if (side.MFMPinned) {
-      const select = el('select', { class: 'mfm-page', 'aria-label': 'MFM page', onchange: (e) => change(() => { side.MFMPage = e.target.value; }) },
+    const kids = outer
+      ? [el('div', { class: 'mfm-title' }, 'Multi Function Module (MFM)'), el('div', { class: 'mfm-note' }, 'Pinned page')]
+      : [
+        el('div', { class: 'mfm-title' }, 'Multi Function Module (MFM)'),
+        radio('Follow the Modules tab', !side.MFMPinned, () => change(() => { delete side.MFMPinned; })),
+        radio('Pin a page', !!side.MFMPinned, () => change(() => pinOuter(side))),
+      ];
+    if (side.MFMPinned || outer) {
+      const select = el('select', { class: 'mfm-page', 'aria-label': 'MFM page', onchange: (e) => change(() => { if (outer && !side.MFMPinned) pinOuter(side); side.MFMPage = e.target.value; }) },
         pages.map((p) => el('option', { value: p }, p)));
-      select.value = side.MFMPage;
+      select.value = side.MFMPage || pages[0];
       kids.push(select);
-      if (!everySim.includes(side.MFMPage)) kids.push(el('div', { class: 'mfm-note' }, "When the page isn't available in the sim, it follows the Modules tab."));
+      if (!everySim.includes(side.MFMPage)) kids.push(el('div', { class: 'mfm-note' }, outer ? "When the page isn't available in the sim, the column is empty." : "When the page isn't available in the sim, it follows the Modules tab."));
     } else {
       kids.push(el('div', { class: 'mfm-note' }, 'Follows the Modules tab settings and controls.'));
     }
