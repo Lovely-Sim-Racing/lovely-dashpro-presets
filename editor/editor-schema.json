@@ -3805,6 +3805,14 @@
           "description": "Inverted uses a black background."
         },
         {
+          "key": "RotaryDialsTabs",
+          "group": "Rotary Dials",
+          "label": "Show Dial Tabs",
+          "type": "bool",
+          "default": true,
+          "description": "The LEFT / RIGHT tabs on the sides of the dash while a dial is in use."
+        },
+        {
           "key": "DamageAlertEnabled",
           "group": "Damage Alert",
           "label": "Show Damage Alert",
@@ -5301,6 +5309,7 @@
       "RotaryDialsEnabled": true,
       "RotaryDialsSize": 1,
       "RotaryDialsColors": 0,
+      "RotaryDialsTabs": true,
       "DamageAlertEnabled": true,
       "DamageAlertSize": 2,
       "AlertDuration": 1000,
