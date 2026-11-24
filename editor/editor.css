@@ -263,6 +263,8 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 24
   display: flex; flex-direction: column; gap: 6px; color: var(--text);
 }
 .panel .head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 14px; }
+/* The buttons stay on one line; a long zone name (Outer left modules) wraps instead */
+.panel .head .segmented { flex-wrap: nowrap; flex: none; }
 .panel .caption { color: var(--muted); text-align: center; margin: auto; font-size: 13px; }
 /* Layout pickers fill their panel like the plugin's (UniformGrid cells, 3px margin): a row of options, or the 4x2 Rows grid */
 .picto-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; flex: 1; min-height: 0; align-items: stretch; }
