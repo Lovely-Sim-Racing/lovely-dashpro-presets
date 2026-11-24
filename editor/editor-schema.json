@@ -83,6 +83,10 @@
       "VE Average",
       "VE 5 Lap Average",
       "VE Laps Left",
+      "VE Time Left",
+      "VE Last Lap",
+      "VE This Lap",
+      "VE Ratio",
       "Battery",
       "Oil Pressure",
       "Oil Temp",
@@ -170,6 +174,10 @@
       "VE Average",
       "VE 5 Lap Average",
       "VE Laps Left",
+      "VE Time Left",
+      "VE Last Lap",
+      "VE This Lap",
+      "VE Ratio",
       "iRating Estimate",
       "Incidents",
       "Current Lap Sectors",
@@ -290,7 +298,11 @@
           "VE %",
           "VE Average",
           "VE 5 Lap Average",
-          "VE Laps Left"
+          "VE Laps Left",
+          "VE Time Left",
+          "VE Last Lap",
+          "VE This Lap",
+          "VE Ratio"
         ]
       },
       {
