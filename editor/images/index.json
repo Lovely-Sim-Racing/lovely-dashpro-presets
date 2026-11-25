@@ -1,6 +1,6 @@
 {
   "scale": 2,
-  "version": "2026-11-25.1032",
+  "version": "2026-11-25.1805",
   "topbar": {
     "Delta": "topbar/delta.png",
     "Track Gaps": "topbar/track-gaps.png",
@@ -17,6 +17,7 @@
     "Linear Map": "topbar/linear-map.png",
     "SoC": "topbar/soc.png",
     "Utility Bar": "topbar/utility-bar.png",
+    "Flag": "topbar/flag.png",
     "Next Race": "topbar/next-race.png"
   },
   "sidebar": {
@@ -59,6 +60,10 @@
     "SoC": {
       "left": "sidebar/soc-left.png",
       "right": "sidebar/soc-right.png"
+    },
+    "Flag": {
+      "left": "sidebar/flag-left.png",
+      "right": "sidebar/flag-right.png"
     },
     "Throttle": {
       "left": "sidebar/throttle-left.png",
@@ -927,6 +932,7 @@
         "Linear Map": "screens/xl/topbar/linear-map.png",
         "SoC": "screens/xl/topbar/soc.png",
         "Utility Bar": "screens/xl/topbar/utility-bar.png",
+        "Flag": "screens/xl/topbar/flag.png",
         "Next Race": "screens/xl/topbar/next-race.png"
       },
       "sidebar": {
@@ -969,6 +975,10 @@
         "SoC": {
           "left": "screens/xl/sidebar/soc-left.png",
           "right": "screens/xl/sidebar/soc-right.png"
+        },
+        "Flag": {
+          "left": "screens/xl/sidebar/flag-left.png",
+          "right": "screens/xl/sidebar/flag-right.png"
         },
         "Throttle": {
           "left": "screens/xl/sidebar/throttle-left.png",
@@ -1065,6 +1075,7 @@
         "Linear Map": "screens/mxl/topbar/linear-map.png",
         "SoC": "screens/mxl/topbar/soc.png",
         "Utility Bar": "screens/mxl/topbar/utility-bar.png",
+        "Flag": "screens/mxl/topbar/flag.png",
         "Next Race": "screens/mxl/topbar/next-race.png"
       },
       "sidebar": {
@@ -1107,6 +1118,10 @@
         "SoC": {
           "left": "screens/mxl/sidebar/soc-left.png",
           "right": "screens/mxl/sidebar/soc-right.png"
+        },
+        "Flag": {
+          "left": "screens/mxl/sidebar/flag-left.png",
+          "right": "screens/mxl/sidebar/flag-right.png"
         },
         "Throttle": {
           "left": "screens/mxl/sidebar/throttle-left.png",
@@ -1203,6 +1218,7 @@
         "Linear Map": "screens/uxl/topbar/linear-map.png",
         "SoC": "screens/uxl/topbar/soc.png",
         "Utility Bar": "screens/uxl/topbar/utility-bar.png",
+        "Flag": "screens/uxl/topbar/flag.png",
         "Next Race": "screens/uxl/topbar/next-race.png"
       },
       "sidebar": {
@@ -1245,6 +1261,10 @@
         "SoC": {
           "left": "screens/uxl/sidebar/soc-left.png",
           "right": "screens/uxl/sidebar/soc-right.png"
+        },
+        "Flag": {
+          "left": "screens/uxl/sidebar/flag-left.png",
+          "right": "screens/uxl/sidebar/flag-right.png"
         },
         "Throttle": {
           "left": "screens/uxl/sidebar/throttle-left.png",

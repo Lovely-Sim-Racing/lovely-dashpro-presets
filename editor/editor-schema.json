@@ -22,6 +22,7 @@
       "Linear Map",
       "SoC",
       "Utility Bar",
+      "Flag",
       "Next Race"
     ],
     "sidebar": [
@@ -36,7 +37,8 @@
       "Fuel / VE",
       "Linear Map",
       "SoC",
-      "Delta"
+      "Delta",
+      "Flag"
     ],
     "module": [
       "TC",
@@ -383,7 +385,8 @@
       {
         "name": "Track and weather",
         "modules": [
-          "Weather"
+          "Weather",
+          "Flag"
         ]
       },
       {
