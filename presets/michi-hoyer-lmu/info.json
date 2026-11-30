@@ -1,0 +1,14 @@
+{
+    "name":  "Michi Hoyer LMU",
+    "author":  "Michi Hoyer",
+    "description":  "For LMU Hypercars, built around virtual energy, on ten pages. The primary page has the delta, estimated lap, 5 and 10 lap averages, pit loss and pit window, class gaps, the driver aids with brake migration, regen and state of charge, and the VE target and laps left along the bottom. Qualifying adds the sectors and the class cars ahead and behind, Strategy has the pit loss, refuel, VE ratio and pit window, and Car Status the tires and damage, with full-screen Opponents, Leaderboard, Relative, Tyre Info and Damage pages.",
+    "tags":  [
+                 "LMU",
+                 "Hypercar",
+                 "Endurance",
+                 "16:9"
+             ],
+    "added":  "2026-11-30",
+    "updated":  "2026-11-30",
+    "featured":  6
+}

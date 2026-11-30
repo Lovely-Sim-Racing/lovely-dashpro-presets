@@ -307,6 +307,49 @@
       "featured": 4
     },
     {
+      "id": "michi-hoyer-lmu",
+      "name": "Michi Hoyer LMU",
+      "author": "Michi Hoyer",
+      "description": "For LMU Hypercars, built around virtual energy, on ten pages. The primary page has the delta, estimated lap, 5 and 10 lap averages, pit loss and pit window, class gaps, the driver aids with brake migration, regen and state of charge, and the VE target and laps left along the bottom. Qualifying adds the sectors and the class cars ahead and behind, Strategy has the pit loss, refuel, VE ratio and pit window, and Car Status the tires and damage, with full-screen Opponents, Leaderboard, Relative, Tyre Info and Damage pages.",
+      "tags": [
+        "LMU",
+        "Hypercar",
+        "Endurance",
+        "16:9"
+      ],
+      "pages": [
+        "Primary",
+        "Opponents",
+        "Qualifying",
+        "Leaderboard",
+        "Relative",
+        "Tyre Info FULL",
+        "tyre",
+        "Car Status",
+        "Damage",
+        "Strategy"
+      ],
+      "version": 1,
+      "path": "michi-hoyer-lmu/michi-hoyer-lmu.dashpro",
+      "preview": "michi-hoyer-lmu/preview.png",
+      "pageImages": [
+        "michi-hoyer-lmu/pages/01-primary.png",
+        "michi-hoyer-lmu/pages/02-opponents.png",
+        "michi-hoyer-lmu/pages/03-qualifying.png",
+        "michi-hoyer-lmu/pages/04-leaderboard.png",
+        "michi-hoyer-lmu/pages/05-relative.png",
+        "michi-hoyer-lmu/pages/06-tyre-info-full.png",
+        "michi-hoyer-lmu/pages/07-tyre.png",
+        "michi-hoyer-lmu/pages/08-car-status.png",
+        "michi-hoyer-lmu/pages/09-damage.png",
+        "michi-hoyer-lmu/pages/10-strategy.png"
+      ],
+      "lapReview": "michi-hoyer-lmu/lap-review.png",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "featured": 6
+    },
+    {
       "id": "rallye-dash",
       "name": "Rallye Dash",
       "author": "Lovely Sim Racing",
