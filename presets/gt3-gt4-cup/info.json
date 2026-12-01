@@ -1,0 +1,16 @@
+{
+    "name":  "GT3 / GT4 / CUP",
+    "author":  "S.Schels",
+    "description":  "A versatile iRacing dashboard for road cars, for qualifying, sprint and endurance races. The primary page has the tires, the driver aids, fuel, the class gaps along the top, incidents and the iRating estimate; Quali keeps to the estimated lap, the last lap, the session best and the position, and Fuel has the fuel averages, laps and time left, refuel and pit loss, with full-screen Relative, Standings and Map pages.",
+    "tags":  [
+                 "iRacing",
+                 "GT3",
+                 "GT4",
+                 "Cup",
+                 "Sprint",
+                 "Endurance",
+                 "16:9"
+             ],
+    "added":  "2026-12-01",
+    "updated":  "2026-12-01"
+}
