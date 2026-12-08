@@ -10,7 +10,7 @@ For iRacing, with one layout for every session: TC, ABS and brake bias on the le
 | | |
 | --- | --- |
 | **Author** | Thaus0n |
-| **Tags** | `iRacing` `16:9` |
+| **Tags** | `iRacing` `Standard` |
 | **Pages** | 3: Practice & Quali, Race, Leaderboard |
 | **Added** | 2026-11-19 |
 | **Updated** | 2026-11-19 |

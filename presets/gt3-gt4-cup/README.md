@@ -10,7 +10,7 @@ A versatile iRacing dashboard for road cars, for qualifying, sprint and enduranc
 | | |
 | --- | --- |
 | **Author** | S.Schels |
-| **Tags** | `iRacing` `GT3` `GT4` `Cup` `Sprint` `Endurance` `16:9` |
+| **Tags** | `iRacing` `GT3` `GT4` `Cup` `Sprint` `Endurance` `Standard` |
 | **Pages** | 6: Primary, Quali, Relative, Standings, Map, Fuel |
 | **Added** | 2026-12-01 |
 | **Updated** | 2026-12-01 |

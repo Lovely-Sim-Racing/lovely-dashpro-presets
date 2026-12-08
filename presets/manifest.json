@@ -11,7 +11,7 @@
         "Lovely Sim Racing",
         "Lovely Dashboard",
         "All Sims",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Primary",
@@ -47,7 +47,7 @@
         "Cup",
         "Sprint",
         "Endurance",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Primary",
@@ -82,7 +82,7 @@
         "LMU",
         "Hypercar",
         "Endurance",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Marge's Main",
@@ -110,7 +110,7 @@
       "tags": [
         "LMU",
         "Hypercar",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "JRG LMU Hyper Main",
@@ -138,7 +138,7 @@
         "TCR",
         "Endurance",
         "Multiclass",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Practice",
@@ -166,7 +166,7 @@
       "tags": [
         "LMU",
         "GT3",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Primary",
@@ -193,7 +193,7 @@
         "LMU",
         "GT3",
         "BMW M4",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Race",
@@ -225,7 +225,7 @@
       "tags": [
         "LMU",
         "Hypercar",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Primary",
@@ -254,7 +254,7 @@
         "Lovely Sim Racing",
         "Lovely Dashboard",
         "All Sims",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Primary",
@@ -287,7 +287,7 @@
         "Lovely Sim Racing",
         "Lovely Dashboard",
         "All Sims",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Map",
@@ -328,7 +328,7 @@
         "Lovely Sim Racing",
         "Lovely Dashboard",
         "All Sims",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Flags"
@@ -353,7 +353,7 @@
         "LMU",
         "Hypercar",
         "Endurance",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Primary",
@@ -388,6 +388,39 @@
       "featured": 6
     },
     {
+      "id": "minimal",
+      "name": "Minimal",
+      "author": "Lovely Sim Racing",
+      "description": "A clean, easy-to-read dash for every sim and every screen size: only the essentials, in large single modules. Race has the tires, position, last lap, fuel laps and the gaps ahead and behind; Quali has the estimated, last, best and optimal laps with the sector bar; Relative is full screen. On the XL, MXL and UXL the extra columns add best laps, fuel and driver aids without repeating anything on the page.",
+      "tags": [
+        "Official",
+        "Lovely Sim Racing",
+        "Minimal",
+        "All Sims",
+        "Standard",
+        "XL",
+        "MXL",
+        "UXL"
+      ],
+      "pages": [
+        "Race",
+        "Quali",
+        "Relative"
+      ],
+      "version": 1,
+      "path": "minimal/minimal.dashpro",
+      "preview": "minimal/preview.png",
+      "pageImages": [
+        "minimal/pages/01-race.png",
+        "minimal/pages/02-quali.png",
+        "minimal/pages/03-relative.png"
+      ],
+      "lapReview": "minimal/lap-review.png",
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "featured": null
+    },
+    {
       "id": "rallye-dash",
       "name": "Rallye Dash",
       "author": "Lovely Sim Racing",
@@ -395,7 +428,7 @@
       "tags": [
         "Official",
         "Rallye",
-        "16:9",
+        "Standard",
         "Rally"
       ],
       "pages": [
@@ -426,7 +459,7 @@
       "tags": [
         "LMU",
         "GT3",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Primary",
@@ -453,7 +486,7 @@
       "description": "For iRacing, with one layout for every session: TC, ABS and brake bias on the left, the delta and lap times on the right, fuel along the bottom and the PC clock in the centre, plus a full screen leaderboard for practice and the race.",
       "tags": [
         "iRacing",
-        "16:9"
+        "Standard"
       ],
       "pages": [
         "Practice & Quali",

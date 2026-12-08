@@ -10,7 +10,7 @@ For LMU Hypercars, built around virtual energy, on ten pages. The primary page h
 | | |
 | --- | --- |
 | **Author** | Michi Hoyer |
-| **Tags** | `LMU` `Hypercar` `Endurance` `16:9` |
+| **Tags** | `LMU` `Hypercar` `Endurance` `Standard` |
 | **Pages** | 10: Primary, Opponents, Qualifying, Leaderboard, Relative, Tyre Info FULL, tyre, Car Status, Damage, Strategy |
 | **Added** | 2026-11-30 |
 | **Updated** | 2026-11-30 |

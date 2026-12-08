@@ -10,7 +10,7 @@ Made for Hypercar endurance races in Le Mans Ultimate, with everything Team Hell
 | | |
 | --- | --- |
 | **Author** | George Margetis-HVT |
-| **Tags** | `LMU` `Hypercar` `Endurance` `16:9` |
+| **Tags** | `LMU` `Hypercar` `Endurance` `Standard` |
 | **Pages** | 3: Marge's Main, Qualifying, Map |
 | **Added** | 2026-11-11 |
 | **Updated** | 2026-11-13 |

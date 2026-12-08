@@ -10,7 +10,7 @@ For GT3 in Le Mans Ultimate, with separate race and qualifying layouts: a detail
 | | |
 | --- | --- |
 | **Author** | Clive Melbourne |
-| **Tags** | `LMU` `GT3` `16:9` |
+| **Tags** | `LMU` `GT3` `Standard` |
 | **Pages** | 2: Primary, Qualifying |
 | **Added** | 2026-11-13 |
 | **Updated** | 2026-11-13 |

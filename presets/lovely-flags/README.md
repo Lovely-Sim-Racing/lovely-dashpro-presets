@@ -10,7 +10,7 @@ The Lovely Flags dashboard in Lovely Dashboard Pro: one full screen page with th
 | | |
 | --- | --- |
 | **Author** | Lovely Sim Racing |
-| **Tags** | `Official` `Default` `Lovely Sim Racing` `Lovely Dashboard` `All Sims` `16:9` |
+| **Tags** | `Official` `Default` `Lovely Sim Racing` `Lovely Dashboard` `All Sims` `Standard` |
 | **Pages** | 1: Flags |
 | **Added** | 2026-10-29 |
 | **Updated** | 2026-10-29 |

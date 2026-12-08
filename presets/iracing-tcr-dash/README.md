@@ -10,7 +10,7 @@ For iRacing's TCR class, with a page for each session that follows your own clas
 | | |
 | --- | --- |
 | **Author** | Chris Indeherberge |
-| **Tags** | `iRacing` `TCR` `Endurance` `Multiclass` `16:9` |
+| **Tags** | `iRacing` `TCR` `Endurance` `Multiclass` `Standard` |
 | **Pages** | 3: Practice, Qualification, Race |
 | **Added** | 2026-11-24 |
 | **Updated** | 2026-11-24 |

@@ -10,7 +10,7 @@ For LMU GT3 cars, with a Race page, a Quali page for practice and qualifying, an
 | | |
 | --- | --- |
 | **Author** | Ntimfo |
-| **Tags** | `LMU` `GT3` `BMW M4` `16:9` |
+| **Tags** | `LMU` `GT3` `BMW M4` `Standard` |
 | **Pages** | 5: Race, Quali, Track Opponents, Relative, Damage |
 | **Added** | 2026-11-27 |
 | **Updated** | 2026-11-27 |

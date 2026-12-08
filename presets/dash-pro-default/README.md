@@ -10,7 +10,7 @@ The pages and layouts Lovely Dashboard Pro comes with: tyres, TC and ABS on the 
 | | |
 | --- | --- |
 | **Author** | Lovely Sim Racing |
-| **Tags** | `Official` `Default` `Lovely Sim Racing` `Lovely Dashboard` `All Sims` `16:9` |
+| **Tags** | `Official` `Default` `Lovely Sim Racing` `Lovely Dashboard` `All Sims` `Standard` |
 | **Pages** | 5: Primary, Leaderboard, Damage, Map, Quali |
 | **Added** | 2026-10-24 |
 | **Updated** | 2026-11-09 |

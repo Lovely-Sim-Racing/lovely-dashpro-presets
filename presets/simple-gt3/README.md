@@ -10,7 +10,7 @@ A simple GT3 layout for Le Mans Ultimate. The Primary page for practice and the 
 | | |
 | --- | --- |
 | **Author** | JRG Racing |
-| **Tags** | `LMU` `GT3` `16:9` |
+| **Tags** | `LMU` `GT3` `Standard` |
 | **Pages** | 3: Primary, Quali, Damage |
 | **Added** | 2026-11-20 |
 | **Updated** | 2026-11-20 |

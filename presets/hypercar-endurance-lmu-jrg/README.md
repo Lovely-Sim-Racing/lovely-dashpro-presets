@@ -10,7 +10,7 @@ For LMU Hypercars, on two pages used in every session, with no separate qualifyi
 | | |
 | --- | --- |
 | **Author** | JRG Racing |
-| **Tags** | `LMU` `Hypercar` `16:9` |
+| **Tags** | `LMU` `Hypercar` `Standard` |
 | **Pages** | 2: JRG LMU Hyper Main, JRG Hyper MFM P2 |
 | **Added** | 2026-11-20 |
 | **Updated** | 2026-11-20 |

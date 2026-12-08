@@ -10,7 +10,7 @@ The original Lovely Dashboard, reincarnated in Lovely Dashboard Pro.
 | | |
 | --- | --- |
 | **Author** | Lovely Sim Racing |
-| **Tags** | `Official` `Default` `Lovely Sim Racing` `Lovely Dashboard` `All Sims` `16:9` |
+| **Tags** | `Official` `Default` `Lovely Sim Racing` `Lovely Dashboard` `All Sims` `Standard` |
 | **Pages** | 4: Primary, Relative, Standings, Map |
 | **Added** | 2026-10-29 |
 | **Updated** | 2026-10-29 |

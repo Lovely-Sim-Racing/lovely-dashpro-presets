@@ -10,7 +10,7 @@ The Lovely Dashboard Companion in Lovely Dashboard Pro: full screen map, track o
 | | |
 | --- | --- |
 | **Author** | Lovely Sim Racing |
-| **Tags** | `Official` `Default` `Lovely Sim Racing` `Lovely Dashboard` `All Sims` `16:9` |
+| **Tags** | `Official` `Default` `Lovely Sim Racing` `Lovely Dashboard` `All Sims` `Standard` |
 | **Pages** | 8: Map, Track Opponents, Standings, Relative, Radar, Telemetry, Tires, Damage |
 | **Added** | 2026-10-29 |
 | **Updated** | 2026-10-29 |

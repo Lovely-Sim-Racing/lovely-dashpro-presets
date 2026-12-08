@@ -10,7 +10,7 @@ For Hypercar in Le Mans Ultimate, with a Primary page for practice and the race,
 | | |
 | --- | --- |
 | **Author** | Rontti |
-| **Tags** | `LMU` `Hypercar` `16:9` |
+| **Tags** | `LMU` `Hypercar` `Standard` |
 | **Pages** | 2: Primary, Quali |
 | **Added** | 2026-11-17 |
 | **Updated** | 2026-11-17 |

@@ -10,7 +10,7 @@ A rally dash: one main page with gear, speed, RPM, session and lap time, the fou
 | | |
 | --- | --- |
 | **Author** | Lovely Sim Racing |
-| **Tags** | `Official` `Rallye` `16:9` `Rally` |
+| **Tags** | `Official` `Rallye` `Standard` `Rally` |
 | **Pages** | 4: Primary, Map, Damage, Leaderboard |
 | **Added** | 2026-11-11 |
 | **Updated** | 2026-11-12 |
