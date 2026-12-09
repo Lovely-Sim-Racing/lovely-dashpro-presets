@@ -1,0 +1,8 @@
+{
+  "name": "iRacing MM Racing GT",
+  "author": "Matej Mejak",
+  "description": "A lite iRacing dashboard for GT racing, with a race page and a qualifying page. Primary has the tire status, TC, TC 2, ABS and brake bias, the pit loss and the water and oil temperatures, incidents, the iRating estimate, and the fuel along the bottom; Quali has the delta, the estimated, last and best laps, the standings and the driver aids. Flag sidebars on Primary, delta sidebars on Quali, and the Utility Bar on top. Set the left MFM page you want for the race (Track or Class Opponents, Pit Loss...).",
+  "tags": ["iRacing", "GT3", "Standard"],
+  "added": "2026-12-09",
+  "updated": "2026-12-09"
+}

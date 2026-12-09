@@ -129,6 +129,32 @@
       "featured": null
     },
     {
+      "id": "iracing-mm-racing-gt",
+      "name": "iRacing MM Racing GT",
+      "author": "Matej Mejak",
+      "description": "A lite iRacing dashboard for GT racing, with a race page and a qualifying page. Primary has the tire status, TC, TC 2, ABS and brake bias, the pit loss and the water and oil temperatures, incidents, the iRating estimate, and the fuel along the bottom; Quali has the delta, the estimated, last and best laps, the standings and the driver aids. Flag sidebars on Primary, delta sidebars on Quali, and the Utility Bar on top. Set the left MFM page you want for the race (Track or Class Opponents, Pit Loss...).",
+      "tags": [
+        "iRacing",
+        "GT3",
+        "Standard"
+      ],
+      "pages": [
+        "Primary",
+        "Quali"
+      ],
+      "version": 1,
+      "path": "iracing-mm-racing-gt/iracing-mm-racing-gt.dashpro",
+      "preview": "iracing-mm-racing-gt/preview.png",
+      "pageImages": [
+        "iracing-mm-racing-gt/pages/01-primary.png",
+        "iracing-mm-racing-gt/pages/02-quali.png"
+      ],
+      "lapReview": "iracing-mm-racing-gt/lap-review.png",
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "featured": null
+    },
+    {
       "id": "iracing-tcr-dash",
       "name": "iRacing TCR Dash",
       "author": "Chris Indeherberge",
