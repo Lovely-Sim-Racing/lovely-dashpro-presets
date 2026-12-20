@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "plugin": "4.3.0.0",
+  "plugin": "4.4.0.0",
   "preset": {
     "format": "LovelyDashProPreset",
     "version": 1
@@ -670,6 +670,11 @@
       {
         "name": "UXL",
         "description": "1920 x 480 - Lovely Dash Pro UXL",
+        "available": true
+      },
+      {
+        "name": "Nano",
+        "description": "800 x 268 - Lovely Dash Pro Nano",
         "available": true
       }
     ]
@@ -1712,6 +1717,9 @@
             "centralX": 561.0,
             "centralScale": 1.0,
             "showsBottom": true,
+            "showsDataRow": true,
+            "centralRows": 0,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 69.0,
               "y": 48.0,
@@ -1812,6 +1820,9 @@
             "centralX": 561.0,
             "centralScale": 1.0,
             "showsBottom": true,
+            "showsDataRow": true,
+            "centralRows": 0,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 69.0,
               "y": 29.0,
@@ -1907,6 +1918,9 @@
             "centralX": 561.0,
             "centralScale": 1.0,
             "showsBottom": true,
+            "showsDataRow": true,
+            "centralRows": 0,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 50.333,
               "y": 48.0,
@@ -1997,6 +2011,9 @@
             "centralX": 561.0,
             "centralScale": 1.0,
             "showsBottom": true,
+            "showsDataRow": true,
+            "centralRows": 0,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 33.468,
               "y": 10.0,
@@ -2206,6 +2223,9 @@
             "centralX": 557.123,
             "centralScale": 1.04908,
             "showsBottom": false,
+            "showsDataRow": true,
+            "centralRows": 3,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 60.673,
               "y": 48.0,
@@ -2306,6 +2326,9 @@
             "centralX": 557.123,
             "centralScale": 1.04908,
             "showsBottom": false,
+            "showsDataRow": true,
+            "centralRows": 3,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 60.673,
               "y": 29.0,
@@ -2401,6 +2424,9 @@
             "centralX": 557.123,
             "centralScale": 1.04908,
             "showsBottom": false,
+            "showsDataRow": true,
+            "centralRows": 3,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 42.006,
               "y": 48.0,
@@ -2491,6 +2517,9 @@
             "centralX": 547.914,
             "centralScale": 1.165644,
             "showsBottom": false,
+            "showsDataRow": true,
+            "centralRows": 3,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 22.229,
               "y": 10.0,
@@ -2700,6 +2729,9 @@
             "centralX": 881.0,
             "centralScale": 1.0,
             "showsBottom": true,
+            "showsDataRow": true,
+            "centralRows": 0,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 75.667,
               "y": 48.0,
@@ -2850,6 +2882,9 @@
             "centralX": 881.0,
             "centralScale": 1.0,
             "showsBottom": true,
+            "showsDataRow": true,
+            "centralRows": 0,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 75.667,
               "y": 29.0,
@@ -2995,6 +3030,9 @@
             "centralX": 881.0,
             "centralScale": 1.0,
             "showsBottom": true,
+            "showsDataRow": true,
+            "centralRows": 0,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 57.0,
               "y": 48.0,
@@ -3135,6 +3173,9 @@
             "centralX": 881.0,
             "centralScale": 1.0,
             "showsBottom": true,
+            "showsDataRow": true,
+            "centralRows": 0,
+            "lapReviewScale": 1.0,
             "leftWing": {
               "x": 27.471,
               "y": 10.0,
@@ -3296,6 +3337,472 @@
                 "y": 372.231,
                 "w": 399.258,
                 "h": 83.769
+              }
+            ]
+          }
+        }
+      },
+      "Nano": {
+        "width": 800.0,
+        "height": 268.0,
+        "frames": [
+          {
+            "barMode": 0,
+            "name": "Sidebar & Topbar",
+            "topbar": {
+              "x": 44.0,
+              "y": 6.0,
+              "w": 712.0,
+              "h": 28.0
+            },
+            "leftSidebar": {
+              "x": 6.0,
+              "y": 6.0,
+              "w": 28.0,
+              "h": 256.0
+            },
+            "rightSidebar": {
+              "x": 766.0,
+              "y": 6.0,
+              "w": 28.0,
+              "h": 256.0
+            },
+            "leftModules": {
+              "x": 74.975,
+              "y": 44.0,
+              "w": 223.237,
+              "h": 214.0
+            },
+            "rightModules": {
+              "x": 501.788,
+              "y": 44.0,
+              "w": 223.237,
+              "h": 214.0
+            },
+            "modulesScale": 0.76978417266187049,
+            "centralTop": 44.0,
+            "dataRow": [
+              {
+                "x": 74.975,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 224.975,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 501.788,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 651.788,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              }
+            ],
+            "bottomLeft": {
+              "x": 74.975,
+              "y": 268.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 501.788,
+              "y": 268.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 63.469,
+              "y": 44.0,
+              "w": 673.062,
+              "h": 213.999
+            },
+            "fullScreenScale": 0.8629,
+            "alertBand": {
+              "x": 44.0,
+              "y": 44.0,
+              "w": 712.0,
+              "h": 72.0
+            },
+            "centralX": 339.187,
+            "centralScale": 0.769784,
+            "showsBottom": false,
+            "showsDataRow": false,
+            "centralRows": 2,
+            "lapReviewScale": 0.769784,
+            "leftWing": null,
+            "rightWing": null,
+            "wingRows": 0,
+            "wingRowStep": 0.0,
+            "wingRowHeight": 0.0
+          },
+          {
+            "barMode": 1,
+            "name": "Sidebar Only",
+            "topbar": null,
+            "leftSidebar": {
+              "x": 6.0,
+              "y": 6.0,
+              "w": 28.0,
+              "h": 256.0
+            },
+            "rightSidebar": {
+              "x": 766.0,
+              "y": 6.0,
+              "w": 28.0,
+              "h": 256.0
+            },
+            "leftModules": {
+              "x": 52.41,
+              "y": 10.0,
+              "w": 258.705,
+              "h": 248.0
+            },
+            "rightModules": {
+              "x": 488.885,
+              "y": 10.0,
+              "w": 258.705,
+              "h": 248.0
+            },
+            "modulesScale": 0.8920863309352518,
+            "centralTop": 10.0,
+            "dataRow": [
+              {
+                "x": 52.41,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 202.41,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 488.885,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 638.885,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              }
+            ],
+            "bottomLeft": {
+              "x": 52.41,
+              "y": 268.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 488.885,
+              "y": 268.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 44.008,
+              "y": 20.813,
+              "w": 711.984,
+              "h": 226.374
+            },
+            "fullScreenScale": 0.9128,
+            "alertBand": {
+              "x": 44.0,
+              "y": 10.0,
+              "w": 712.0,
+              "h": 84.0
+            },
+            "centralX": 329.525,
+            "centralScale": 0.892086,
+            "showsBottom": false,
+            "showsDataRow": false,
+            "centralRows": 2,
+            "lapReviewScale": 0.892086,
+            "leftWing": null,
+            "rightWing": null,
+            "wingRows": 0,
+            "wingRowStep": 0.0,
+            "wingRowHeight": 0.0
+          },
+          {
+            "barMode": 2,
+            "name": "Topbar Only",
+            "topbar": {
+              "x": 21.0,
+              "y": 6.0,
+              "w": 758.0,
+              "h": 28.0
+            },
+            "leftSidebar": null,
+            "rightSidebar": null,
+            "leftModules": {
+              "x": 57.975,
+              "y": 44.0,
+              "w": 223.237,
+              "h": 214.0
+            },
+            "rightModules": {
+              "x": 518.788,
+              "y": 44.0,
+              "w": 223.237,
+              "h": 214.0
+            },
+            "modulesScale": 0.76978417266187049,
+            "centralTop": 44.0,
+            "dataRow": [
+              {
+                "x": 57.975,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 207.975,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 518.788,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 668.788,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              }
+            ],
+            "bottomLeft": {
+              "x": 57.975,
+              "y": 268.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 518.788,
+              "y": 268.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 63.469,
+              "y": 44.0,
+              "w": 673.062,
+              "h": 213.999
+            },
+            "fullScreenScale": 0.8629,
+            "alertBand": {
+              "x": 10.0,
+              "y": 44.0,
+              "w": 780.0,
+              "h": 72.0
+            },
+            "centralX": 339.187,
+            "centralScale": 0.769784,
+            "showsBottom": false,
+            "showsDataRow": false,
+            "centralRows": 2,
+            "lapReviewScale": 0.769784,
+            "leftWing": null,
+            "rightWing": null,
+            "wingRows": 0,
+            "wingRowStep": 0.0,
+            "wingRowHeight": 0.0
+          },
+          {
+            "barMode": 3,
+            "name": "No Bars",
+            "topbar": null,
+            "leftSidebar": null,
+            "rightSidebar": null,
+            "leftModules": {
+              "x": 35.41,
+              "y": 10.0,
+              "w": 258.705,
+              "h": 248.0
+            },
+            "rightModules": {
+              "x": 505.885,
+              "y": 10.0,
+              "w": 258.705,
+              "h": 248.0
+            },
+            "modulesScale": 0.8920863309352518,
+            "centralTop": 10.0,
+            "dataRow": [
+              {
+                "x": 35.41,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 185.41,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 505.885,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              },
+              {
+                "x": 655.885,
+                "y": 268.0,
+                "w": 140.0,
+                "h": 38.0
+              }
+            ],
+            "bottomLeft": {
+              "x": 35.41,
+              "y": 268.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "bottomRight": {
+              "x": 505.885,
+              "y": 268.0,
+              "w": 290.0,
+              "h": 86.0
+            },
+            "fullScreen": {
+              "x": 10.0,
+              "y": 10.0,
+              "w": 780.0,
+              "h": 248.0
+            },
+            "fullScreenScale": 1.0,
+            "alertBand": {
+              "x": 10.0,
+              "y": 10.0,
+              "w": 780.0,
+              "h": 84.0
+            },
+            "centralX": 329.525,
+            "centralScale": 0.892086,
+            "showsBottom": false,
+            "showsDataRow": false,
+            "centralRows": 2,
+            "lapReviewScale": 0.892086,
+            "leftWing": null,
+            "rightWing": null,
+            "wingRows": 0,
+            "wingRowStep": 0.0,
+            "wingRowHeight": 0.0
+          }
+        ],
+        "lapReviewFullScreen": {
+          "sectors": {
+            "panel": {
+              "x": 5.0,
+              "y": 5.0,
+              "w": 790.0,
+              "h": 258.0
+            },
+            "headline": {
+              "x": 24.0,
+              "y": 12.0,
+              "w": 752.0,
+              "h": 92.0
+            },
+            "sectors": {
+              "x": 77.5,
+              "y": 107.4,
+              "w": 644.776,
+              "h": 80.168
+            },
+            "middle": [],
+            "bottom": [
+              {
+                "x": 42.9,
+                "y": 185.0,
+                "w": 209.61,
+                "h": 67.018
+              },
+              {
+                "x": 294.8,
+                "y": 185.0,
+                "w": 209.61,
+                "h": 67.018
+              },
+              {
+                "x": 547.4,
+                "y": 185.0,
+                "w": 209.61,
+                "h": 67.018
+              }
+            ]
+          },
+          "modules": {
+            "panel": {
+              "x": 5.0,
+              "y": 5.0,
+              "w": 790.0,
+              "h": 258.0
+            },
+            "headline": {
+              "x": 24.0,
+              "y": 12.0,
+              "w": 752.0,
+              "h": 92.0
+            },
+            "sectors": null,
+            "middle": [
+              {
+                "x": 42.9,
+                "y": 110.2,
+                "w": 209.61,
+                "h": 67.018
+              },
+              {
+                "x": 294.8,
+                "y": 110.2,
+                "w": 209.61,
+                "h": 67.018
+              },
+              {
+                "x": 547.4,
+                "y": 110.2,
+                "w": 209.61,
+                "h": 67.018
+              }
+            ],
+            "bottom": [
+              {
+                "x": 42.9,
+                "y": 185.0,
+                "w": 209.61,
+                "h": 67.018
+              },
+              {
+                "x": 294.8,
+                "y": 185.0,
+                "w": 209.61,
+                "h": 67.018
+              },
+              {
+                "x": 547.4,
+                "y": 185.0,
+                "w": 209.61,
+                "h": 67.018
               }
             ]
           }

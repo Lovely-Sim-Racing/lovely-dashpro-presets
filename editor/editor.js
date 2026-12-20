@@ -606,8 +606,8 @@
 
     drawCentral(dash, L, f, slotOpts, staticOpacity, opts.panels);
 
-    const data = L.ModuleData;
-    f.dataRow.forEach((box, i) => addSlot(dash, { zone: 'Data row', kind: 'data', box, get: () => data[`Column${i + 1}`], set: (v) => { data[`Column${i + 1}`] = v; }, image: dataImage(38) }, slotOpts));
+    // The Data row (in the tray on the Nano)
+    if (f.showsDataRow !== false) drawDataRow(dash, L, f.dataRow, slotOpts);
 
     // Wings: rows that don't fit the screen go to the tray, with the bottom modules
     drawOuter(dash, L, f, slotOpts, opts.panels);
@@ -619,6 +619,13 @@
     }
 
     drawBottom(dash, L, f.bottomLeft, f.bottomRight, slotOpts, opts.panels);
+  }
+
+  // The four Data row slots at boxes; returns the number of slots
+  function drawDataRow(dash, L, boxes, slotOpts) {
+    const data = L.ModuleData;
+    boxes.forEach((box, i) => addSlot(dash, { zone: 'Data row', kind: 'data', box, get: () => data[`Column${i + 1}`], set: (v) => { data[`Column${i + 1}`] = v; }, image: dataImage(38) }, slotOpts));
+    return boxes.length;
   }
 
   // UXL's outer columns (the Outer sections), as the plugin: Module Pro grids or an MFM that's always a pinned page
@@ -768,9 +775,19 @@
     }
     if (bottom) {
       const W = 290 * k, H = S.geometry.rows.small.rowHeight * k;
-      label('Bottom left', f.leftModules.x, W);
-      label('Bottom right', f.rightModules.x, W);
-      count += drawBottom(dash, L, { x: f.leftModules.x, y, w: W, h: H }, { x: f.rightModules.x, y, w: W, h: H }, slotOpts, panels, k);
+      // The Nano: the Data row first, under each Module Pro column, the bottom modules below it
+      const dataRow = f.showsDataRow === false;
+      let by = y;
+      if (dataRow) {
+        const C = S.geometry.central, dw = C.rowWidth * k, dh = C.rowHeight * k;
+        const l = f.leftModules.x, r = f.rightModules.x;
+        count += drawDataRow(dash, L, [l, l + 150 * k, r, r + 150 * k].map((x) => ({ x, y, w: dw, h: dh })), slotOpts);
+        by += dh + 10 * k;
+      }
+      const prefix = dataRow ? 'Data row · Bottom ' : 'Bottom ';
+      label(prefix + 'left', f.leftModules.x, W);
+      label(prefix + 'right', f.rightModules.x, W);
+      count += drawBottom(dash, L, { x: f.leftModules.x, y: by, w: W, h: H }, { x: f.rightModules.x, y: by, w: W, h: H }, slotOpts, panels, k);
     }
     if (main.trayHandle) main.trayHandle.textContent = `Not shown on the ${state.screen} · ${count} slot${count === 1 ? '' : 's'} kept for the other screen sizes`;
   }
@@ -825,8 +842,9 @@
 
     // Data rows: each number of the layout is a row span (38 tall, 48 apart)
     const opts = S.options.centralLayouts;
-    const mxl = f.showsBottom === false;
-    const spans = mxl ? mxlSpans(opts[clamp(central.RowLayout, 0, opts.length - 1)].spans) : opts[clamp(central.RowLayout, 0, opts.length - 1)].spans;
+    // The rows the screen shows: MXL 3, Nano 2, all elsewhere (a schema without centralRows: 3 under a tray)
+    const shownRows = f.centralRows != null ? f.centralRows : (f.showsBottom === false ? 3 : 0);
+    const spans = cutSpans(opts[clamp(central.RowLayout, 0, opts.length - 1)].spans, shownRows);
     let y = top + C.rowsOffset * k;
     const boxes = [];
     spans.forEach((span, i) => {
@@ -844,10 +862,9 @@
           toggle('Show Sectors', sectors, (v) => change(() => { central.SectorBar = v; })),
           toggle('Show Inputs', inputs, (v) => change(() => { central.ThrottleBrakeToggle = v ? 1 : 0; }))));
       // The rows' Single / Double, Join and Split as on the wings; each edit picks the layout with the new spans (the
-      // MXL: among its three, by the rows it shows, so the other sizes keep theirs where they can)
+      // MXL / Nano: among the layouts that show each cut first, so the other sizes keep theirs where they can)
       const setSpans = (next) => {
-        const choices = mxl ? MXL_CENTRAL_LAYOUTS : opts.map((o, i) => i);
-        const pick = choices.find((i) => (mxl ? mxlSpans(opts[i].spans) : opts[i].spans).join() === next.join());
+        const pick = centralChoices(opts, shownRows).find((i) => cutSpans(opts[i].spans, shownRows).join() === next.join());
         if (pick != null) change(() => { central.RowLayout = pick; });
       };
       const joins = [];
@@ -861,18 +878,29 @@
     }
   }
 
-  // The MXL's Central shows three rows: a layout's spans cut to 3 (a double that doesn't fit shows as a single, as the
-  // dash draws it). The layouts that show each MXL choice first: 1-1-1-1-1, 2-1-1-1, 1-2-1-1 (as the plugin)
-  const MXL_CENTRAL_LAYOUTS = [0, 1, 2];
-  function mxlSpans(spans) {
+  // A layout's spans cut to the rows a screen shows (rows 0: all; MXL 3, Nano 2): a double that doesn't fit shows as a
+  // single, as the dash draws it (as the plugin's DashProGeometry.CentralSpans)
+  function cutSpans(spans, rows) {
+    if (!rows) return spans;
     const shown = [];
     let used = 0;
     for (const span of spans) {
-      if (used >= 3) break;
-      const s = Math.min(span, 3 - used);
+      if (used >= rows) break;
+      const s = Math.min(span, rows - used);
       shown.push(s); used += s;
     }
     return shown;
+  }
+
+  // The layouts a screen can pick from: the first showing each cut (MXL 0, 1, 2; Nano 0, 1; all elsewhere)
+  function centralChoices(opts, rows) {
+    const seen = new Set();
+    return opts.map((o, i) => i).filter((i) => {
+      const key = cutSpans(opts[i].spans, rows).join();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   }
 
   // outer: a UXL outer column, whose MFM is always a pinned page
@@ -1215,17 +1243,19 @@
       else addStatic(dash, band, null, { background: '#262626', radius: 4, opacity: on ? null : 0.35 });
       const G = S.geometry.lapReviewStrip;
       const spans = layouts.find((l) => l.name === stripLayout).spans;
-      let x = band.x + (band.w - (5 * G.columnWidth + 4 * G.columnGap)) / 2;
-      const y = band.y + (band.h - G.height) / 2;
+      // The modules' scale: the Nano draws them at its Central's scale
+      const ks = f.lapReviewScale || 1;
+      let x = band.x + (band.w - (5 * G.columnWidth + 4 * G.columnGap) * ks) / 2;
+      const y = band.y + (band.h - G.height * ks) / 2;
       spans.forEach((span, i) => {
         const w = span * G.columnWidth + (span - 1) * G.columnGap;
         const size = `${w}x${G.height}`;
         addSlot(dash, {
-          zone: 'Strip', kind: 'lapReview', box: { x, y, w, h: G.height }, image: (n) => lrImages[size] ? lrImages[size][n] : null,
+          zone: 'Strip', kind: 'lapReview', box: { x, y, w: w * ks, h: G.height * ks }, image: (n) => lrImages[size] ? lrImages[size][n] : null,
           get: () => ((ses.StripModules || {})[layoutKey(stripLayout)] || [])[i] || 'Blank',
           set: (v) => { const m = ses.StripModules || (ses.StripModules = {}); const k = layoutKey(stripLayout); const a = m[k] || (m[k] = []); while (a.length <= i) a.push('Blank'); a[i] = v; },
         }, lock);
-        x += w + G.columnGap;
+        x += (w + G.columnGap) * ks;
       });
     }
     main.append(el('p', { class: 'sub', style: { color: 'var(--muted)', marginTop: '10px' } }, 'Each session has its own layout. Colors and duration are in Alerts & Notifications.'));
