@@ -8,6 +8,7 @@
   "modules": {
     "topbar": [
       "Delta",
+      "Delta to Leader",
       "Track Gaps",
       "Class Gaps",
       "Sector Bar",
@@ -38,6 +39,7 @@
       "Linear Map",
       "SoC",
       "Delta",
+      "Delta to Leader",
       "Flag"
     ],
     "module": [
@@ -68,6 +70,7 @@
       "Front Roll Bar",
       "Rear Roll Bar",
       "Roll Bars",
+      "Rear Wing",
       "Weight Jacker",
       "Speed",
       "RPM",
@@ -97,10 +100,13 @@
       "Oil Level",
       "Fuel Pressure",
       "Torque",
+      "Clutch Temp",
+      "Clutch Wear",
       "Last Lap",
       "Current Lap",
       "Estimated Lap",
       "Delta",
+      "Delta to Leader",
       "Session Best",
       "Overall Session Best",
       "Class Session Best",
@@ -116,8 +122,10 @@
       "Class Ahead",
       "Class Behind",
       "Class Gaps",
+      "Gap to Leader",
       "iRating Estimate",
       "Incidents",
+      "Wind",
       "Tire Front Left",
       "Tire Front Right",
       "Tire Rear Left",
@@ -140,6 +148,7 @@
       "Track Behind",
       "Class Ahead",
       "Class Behind",
+      "Gap to Leader",
       "RPM",
       "Speed",
       "Throttle",
@@ -152,10 +161,13 @@
       "Oil Level",
       "Fuel Pressure",
       "Torque",
+      "Clutch Temp",
+      "Clutch Wear",
       "Last Lap",
       "Current Lap",
       "Estimated Lap",
       "Delta",
+      "Delta to Leader",
       "Session Best",
       "Overall Session Best",
       "Class Session Best",
@@ -185,12 +197,31 @@
       "iRating Estimate",
       "Incidents",
       "Current Lap Sectors",
+      "TC",
+      "TC 2",
+      "TC Slip",
+      "ABS",
+      "Brake Bias",
+      "Brake Migration",
+      "Engine Map",
+      "Fuel Mix",
+      "Engine Power",
+      "Engine Brake",
+      "Turbo",
+      "Boost",
+      "ERS",
+      "MGU",
+      "MGU-K",
+      "Regen",
       "ERS Mode",
+      "SoC",
       "P2P",
+      "Throttle Shape",
       "Lift & Coast",
       "Functions",
       "Race Controls",
       "Weather",
+      "Wind",
       "Left Dial",
       "Right Dial",
       "Blank"
@@ -207,7 +238,8 @@
       "Lap History",
       "Race Flags",
       "Tire Info",
-      "Damage"
+      "Damage",
+      "Screen Capture"
     ],
     "mfmPages": [
       "Lap Times",
@@ -269,10 +301,12 @@
           "Class Ahead",
           "Class Behind",
           "Class Gaps",
+          "Gap to Leader",
           "Last Lap",
           "Current Lap",
           "Estimated Lap",
           "Delta",
+          "Delta to Leader",
           "Session Best",
           "Overall Session Best",
           "Class Session Best",
@@ -339,6 +373,7 @@
           "Front Roll Bar",
           "Rear Roll Bar",
           "Roll Bars",
+          "Rear Wing",
           "Weight Jacker"
         ]
       },
@@ -355,6 +390,8 @@
           "Oil Level",
           "Fuel Pressure",
           "Torque",
+          "Clutch Temp",
+          "Clutch Wear",
           "Tire Front Left",
           "Tire Front Right",
           "Tire Rear Left",
@@ -389,6 +426,7 @@
         "name": "Track and weather",
         "modules": [
           "Weather",
+          "Wind",
           "Flag"
         ]
       },
@@ -413,7 +451,8 @@
           "Lap History",
           "Race Flags",
           "Tire Info",
-          "Damage"
+          "Damage",
+          "Screen Capture"
         ]
       }
     ],
@@ -4285,6 +4324,14 @@
           "switch": true
         },
         {
+          "key": "FlagsPerSession",
+          "group": "Flags",
+          "label": "Set per Session",
+          "type": "bool",
+          "default": false,
+          "hidden": true
+        },
+        {
           "key": "RotaryDialsEnabled",
           "group": "Rotary Dials",
           "label": "Show Rotary Dials",
@@ -5831,6 +5878,11 @@
       "EngineWarningOilLimit": 130,
       "PenaltyAlertEnabled": true,
       "FlagsAlertEnabled": true,
+      "FlagsPerSession": false,
+      "FlagsHidden": "",
+      "FlagsHiddenPractice": null,
+      "FlagsHiddenQualifying": null,
+      "FlagsHiddenRace": null,
       "RotaryDialsEnabled": true,
       "RotaryDialsSize": 1,
       "RotaryDialsColors": 0,

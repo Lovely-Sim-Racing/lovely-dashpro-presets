@@ -372,6 +372,11 @@
     parent.append(el('div', { class: 'size-legend' }, item('all', 'Every screen size'), item('wing', 'XL, MXL and UXL'), f.outerLeftModules ? item('outer', 'UXL only') : null));
   }
 
+  // A label that doesn't fit its slot gets a smaller font (the Nano's low Data rows)
+  function fitLabel(slot, label) {
+    for (let size = 13; size >= 9 && (label.offsetHeight > slot.clientHeight || label.offsetWidth > slot.clientWidth); size--) label.style.fontSize = size + 'px';
+  }
+
   function addSlot(dash, slot, opts = {}) {
     const value = slot.get();
     const blank = isBlank(value);
@@ -385,6 +390,7 @@
     } else {
       const label = el('span', { class: slot.vertical ? 'vertical' : null }, blank ? '+' : value);
       e.append(label);
+      if (!blank && !slot.vertical) requestAnimationFrame(() => fitLabel(e, label));
     }
     if (opts.inert || opts.locked) {
       e.classList.add(opts.locked ? 'locked' : 'inert');
