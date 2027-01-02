@@ -1,0 +1,8 @@
+{
+  "name": "iRacing Indy",
+  "author": "Edward Peltz",
+  "description": "A basic iRacing IndyCar dash for the Dallara iR18, with everything you can change in the car on oval and road races. Primary has the tires, weight jacker, front and rear roll bars, brake bias, boost, regen, fuel mix, push-to-pass, throttle shape, incidents and fuel, with a rev bar on top and throttle and brake sidebars. Quali has the delta, estimated lap and average tire temperatures next to the weight jacker, roll bars and brake bias, and there are full-screen Standings, Damage and Map pages.",
+  "tags": ["iRacing", "IndyCar", "Dallara iR18", "Open Wheel", "Oval", "Road", "Standard"],
+  "added": "2027-01-02",
+  "updated": "2027-01-02"
+}
